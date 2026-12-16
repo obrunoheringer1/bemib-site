@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeMiB · O BEM dentro do Archicad, com ida e volta</title>
+<meta name="description" content="BeMiB: add-on para o Archicad 29 que liga BIM e BEM nos dois sentidos para avaliar a emissão de carbono operacional de edificações. Trabalho Final de Graduação, FAU-UFRJ, 2026.">
+<meta name="author" content="Bruno Heringer">
+<meta name="copyright" content="© 2026 Bruno Heringer – Haringer Arquitetura">
+<meta name="robots" content="noindex, noai, noimageai">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="BeMiB · O BEM dentro do Archicad, com ida e volta">
+<meta property="og:description" content="Add-on para o Archicad 29 que liga BIM e BEM nos dois sentidos. Trabalho Final de Graduação, FAU-UFRJ, 2026.">
+<meta property="og:url" content="https://obrunoheringer1.github.io/bemib-site/">
+<meta property="og:image" content="https://obrunoheringer1.github.io/bemib-site/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="tdm-reservation" content="1">
+<link rel="icon" href="img/icone.svg">
+<link rel="stylesheet" href="style.css?v=R10">
+</head>
+<body>
+<!--
+Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer Arquitetura.
+É proibido reproduzir, adaptar ou usar este material, inclusive para mineração de texto e dados ou treinamento de inteligência artificial, sem autorização expressa do autor.
+-->
+
+<header class="top wrap">
+  <a class="marca" href="#topo" aria-label="BeMiB, início"><img src="img/logo.svg" alt="BeMiB" width="620" height="220"></a>
+  <nav class="links" aria-label="Seções">
+    <a href="#como">Como funciona</a>
+    <a href="#porque">Por que</a>
+    <a href="#clima">Clima</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#luz">Luz natural</a>
+    <a href="#metodo">Método</a>
+    <a href="#dossie">Dossiê</a>
+    <a href="#autoria">Autoria</a>
+  </nav>
+  <a class="btn" href="#baixar">Baixar e ler</a>
+</header>
+
+<main id="topo">
+
+<section class="hero">
+  <div class="hero-texto wrap">
+    <p class="tag">[Add-on] <span class="t">Archicad 29 · Honeybee · EnergyPlus</span></p>
+    <h1>O BEM dentro do Archicad, com ida e volta.</h1>
+    <p class="lead">O BeMiB lê a zona, as superfícies, as aberturas e os materiais direto do modelo BIM, simula o cenário e devolve a alteração ao projeto. O carbono operacional entra na conversa enquanto o projeto ainda pode mudar.</p>
+    <div class="acoes">
+      <a class="btn" href="#pitch">Ver a demonstração</a>
+      <a class="btn btn--ghost" href="#dossie">Ler o dossiê</a>
+    </div>
+  </div>
+  <div class="hero-video" aria-hidden="true">
+    <video id="previa" src="video/hero.mp4" poster="video/hero.jpg" width="1560" height="1300" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+  </div>
+  <p class="hero-legenda"><span class="tag">[Viewport do BeMiB]</span> <span id="previa-legenda">Geometria lida do Archicad</span> <button class="pausa" id="previa-pausa" type="button" aria-label="Pausar a prévia">[Pausar]</button></p>
+</section>
+
+<section class="demo wrap" id="demonstracao">
+  <div class="bloco" id="pitch">
+  <p class="tag">[Pitch de apresentação]</p>
+  <h2>O BeMiB em 2 minutos.</h2>
+  <figure class="pitch">
+    <div class="pitch-quadro">
+      <video id="pitch-video" src="video/pitch.mp4" poster="video/pitch.jpg" width="1920" height="1080" playsinline controls preload="metadata">
+        <track kind="captions" srclang="pt-BR" label="Português" src="video/pitch.vtt">
+      </video>
+      <button class="btn assistir" id="pitch-assistir" type="button" hidden>Assistir, 2 min</button>
+    </div>
+    <figcaption>O problema, a ferramenta e o ciclo completo: ler, simular e decidir. Com narração; as legendas ficam no menu do vídeo. Voz: OmniVoice.</figcaption>
+  </figure>
+  </div>
+
+  <div class="bloco" id="como">
+  <p class="tag">[Demonstração das funcionalidades]</p>
+  <h2>Passo a passo no Archicad.</h2>
+  <figure>
+    <video id="filme" src="video/ler.mp4" poster="video/ler.jpg" width="1760" height="838" muted playsinline controls preload="metadata" aria-describedby="filme-legenda"></video>
+    <figcaption id="filme-legenda" aria-live="polite">A leitura da Muji Hut e o GUID de uma parede. Acelerado 2×.</figcaption>
+  </figure>
+  <div class="tempos" role="group" aria-label="Etapas da demonstração">
+    <button class="tempo" type="button" aria-pressed="true" data-clipe="ler" data-legenda="A leitura da Muji Hut e o GUID de uma parede. Acelerado 2×.">
+      <span class="barra"><i></i></span>
+      <span class="tag">[Archicad]</span>
+      <strong>Ler</strong>
+      <span>Zona, faces, aberturas, materiais e o GUID de cada elemento, direto do modelo BIM.</span>
+    </button>
+    <button class="tempo" type="button" aria-pressed="false" data-clipe="simular" data-legenda="A simulação da referência: EUI elétrica de 148,19 kWh/m²·ano e B6 de 6,83 kgCO₂/m²·ano. Acelerado 2×; tempo real da simulação, 18 s.">
+      <span class="barra"><i></i></span>
+      <span class="tag">[Honeybee · EnergyPlus]</span>
+      <strong>Simular</strong>
+      <span>Um ano de energia, com arquivo climático do Rio de Janeiro e os materiais do próprio projeto.</span>
+    </button>
+    <button class="tempo" type="button" aria-pressed="false" data-clipe="testar" data-legenda="A porta P01 passa de 2,49 para 1,80 m de largura só no BEM; a EUI elétrica vai de 151,33 para 150,76 kWh/m²·ano. Acelerado 3×; tempo real da simulação, 18 s.">
+      <span class="barra"><i></i></span>
+      <span class="tag">[Cenário no BEM]</span>
+      <strong>Testar</strong>
+      <span>A alteração é simulada e comparada antes de existir no BIM. O modelo do Archicad não muda.</span>
+    </button>
+    <button class="tempo" type="button" aria-pressed="false" data-clipe="devolver" data-legenda="O pedido é confirmado, a porta muda no Archicad e a nova leitura repete 150,76 kWh/m²·ano. Acelerado 3×.">
+      <span class="barra"><i></i></span>
+      <span class="tag">[Pedido em BCF]</span>
+      <strong>Devolver</strong>
+      <span>O cenário vira um pedido de alteração, que o autor do modelo aceita ou recusa no Archicad.</span>
+    </button>
+  </div>
+  </div>
+</section>
+
+<section class="porque wrap" id="porque">
+  <div class="abre">
+    <p class="tag">[Por que]</p>
+    <h2>Dois modelos falam do mesmo edifício e não conversam.</h2>
+    <p>A Modelagem da Informação da Construção (BIM) descreve a geometria, os materiais e a identidade de cada elemento. A Modelagem Energética de Edificações (BEM) simula o comportamento térmico e o consumo. Entre as duas existe uma barreira de tradução.</p>
+  </div>
+  <div class="problema">
+    <div class="antes">
+      <p class="tag">[Processo convencional]</p>
+      <ul>
+        <li>A exportação perde informação</li>
+        <li>Os resultados raramente voltam ao modelo de projeto</li>
+        <li>A avaliação energética fica para o fim</li>
+      </ul>
+    </div>
+    <div class="depois">
+      <p class="tag">[Com o BeMiB]</p>
+      <ul>
+        <li>Leitura direta do modelo, elemento por elemento, com GUID</li>
+        <li>Cada resultado ancorado ao elemento que o gerou</li>
+        <li>A volta ao projeto por BCF, sem sair do Archicad</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="big">28%<small>do consumo global de energia vem do setor de edifícios e construção</small></div>
+    <div class="big">37%<small>das emissões globais de CO₂ vêm do setor de edifícios e construção</small></div>
+    <p class="fonte">Fonte: <a href="https://doi.org/10.59117/20.500.11822/49531" target="_blank" rel="noopener">UNEP (2026, p. 36 e 45)</a>, Global Status Report for Buildings and Construction 2025–2026. Energia: dados de 2024.</p>
+  </div>
+</section>
+
+<section class="clima wrap" id="clima">
+  <div class="abre">
+    <p class="tag">[Clima]</p>
+    <h2>Demanda térmica global: do aquecimento ao resfriamento.</h2>
+    <p>Entre 1960–1964 e 2019–2023, 116 de 213 países mudaram de classe no mapa, todos no sentido do resfriamento. Quatro inverteram a dominância: Ruanda, Marrocos, Peru e Irã. Nenhum fez o caminho inverso.</p>
+  </div>
+  <div class="mapas" id="mapas">
+    <div class="mapas-barra">
+      <p class="pais"><label class="tag" for="pais">[País]</label> <select id="pais"></select></p>
+      <div class="zoom" role="group" aria-label="Aproximar os mapas">
+        <button type="button" data-zoom="0.5" aria-label="Afastar">−</button>
+        <button type="button" data-zoom="2" aria-label="Aproximar">+</button>
+        <button type="button" data-zoom="0">[Inteiro]</button>
+      </div>
+      <p class="leitura" id="pais-leitura" aria-live="polite"></p>
+    </div>
+    <figure class="mapa">
+      <figcaption><span class="tag">[1960–2023]</span> Saldo médio dos 64 anos da série, CDD menos HDD, em graus-dia por ano.</figcaption>
+      <div class="mapa-quadro" data-mapa="saldo" role="img" aria-label="Mapa-múndi do saldo médio entre graus-dia de resfriamento e de aquecimento, de 1960 a 2023: o aquecimento domina nas latitudes altas; o resfriamento, nos trópicos."></div>
+      <div class="escala"><div class="escala-cor"><i style="background:#0d0d2b"></i><i style="background:#3d2a63"></i><i style="background:#6b5fa8"></i><i style="background:#b9a9d6"></i><i style="background:#ffe0a8"></i><i style="background:#ffb366"></i><i style="background:#ff7a2e"></i><i style="background:#cc3300"></i></div><div class="escala-n"><span class="larga" style="left:12.5%">−7.590</span><span style="left:25%">−5.720</span><span class="larga" style="left:37.5%">−4.140</span><span style="left:50%">0</span><span class="larga" style="left:62.5%">+3.210</span><span style="left:75%">+4.530</span><span class="larga" style="left:87.5%">+5.290</span></div><p><span>← domina o aquecimento</span><span>domina o resfriamento →</span></p></div>
+    </figure>
+    <figure class="mapa">
+      <figcaption><span class="tag">[Comparação]</span> Variação da razão (CDD − HDD) / (CDD + HDD) entre 1960–1964 e 2019–2023.</figcaption>
+      <div class="mapa-quadro" data-mapa="variacao" role="img" aria-label="Mapa-múndi da variação da dominância entre 1960–1964 e 2019–2023: nenhum país variou no sentido do aquecimento. Ruanda, Marrocos, Peru e Irã inverteram a dominância."></div>
+      <div class="escala"><div class="escala-cor" style="background:linear-gradient(to right,#0d0d2b,#2d1b4e 10%,#4a3f83 20%,#6b5fa8 30%,#9b8bc4 40%,#d9c9e8 45%,#f5f5f5 50%,#ffe4b5 55%,#ffc99a 60%,#ffb366 70%,#ff8c42 80%,#ff6b1a 90%,#cc3300)"></div><div class="escala-n"><span style="left:0%">−0,20</span><span class="larga" style="left:18.1%">−0,10</span><span class="larga" style="left:29.7%">−0,05</span><span style="left:50%">0</span><span class="larga" style="left:70.3%">+0,05</span><span class="larga" style="left:81.9%">+0,10</span><span style="left:100%">+0,20</span></div><p><span>← para o aquecimento</span><span>para o resfriamento →</span></p></div>
+    </figure>
+    <noscript><p class="nota">Os mapas precisam de JavaScript. As versões em imagem estão nas figuras 3 e 4 do texto completo do TFG.</p></noscript>
+  </div>
+  <div class="mapas-notas">
+    <div>
+      <p class="tag">[CDD e HDD]</p>
+      <p><strong>CDD</strong>, graus-dia de resfriamento: soma, ao longo do ano, dos graus em que a temperatura média do dia fica acima de 18 °C. <strong>HDD</strong>, graus-dia de aquecimento: o mesmo, para os dias abaixo de 18 °C. Um dia a 24 °C soma 6 CDD; um dia a 10 °C soma 8 HDD.</p>
+    </div>
+    <div>
+      <p class="tag">[Contorno preto]</p>
+      <p>Os quatro países em que a dominância se inverteu, com a razão nas duas pontas da série: Ruanda (−0,03 → +0,80), Marrocos (−0,14 → +0,19), Peru (−0,03 → +0,12) e Irã (−0,16 → +0,10).</p>
+    </div>
+    <div>
+      <p class="tag">[Como ler]</p>
+      <p>Passe o mouse ou toque em um país para ver os valores. Para aproximar, use + e −, o gesto de pinça ou Ctrl com a rolagem; arraste para mover. Os dois mapas andam juntos. Em cima, oito classes, em quartis de cada lado do equilíbrio.</p>
+    </div>
+  </div>
+  <p class="fonte">Fonte: elaborado pelo autor (2026), com dados do Banco Mundial, Climate Change Knowledge Portal (EN.CLC.CDDY.XD e EN.CLC.HDDY.XD). Valores por país no Apêndice J do TFG. Contorno dos países: Natural Earth.</p>
+</section>
+
+<section class="evolucao wrap" id="evolucao">
+  <div class="abre">
+    <p class="tag">[Abordagem pretendida]</p>
+    <h2>O modelo energético evolui junto com o projeto.</h2>
+    <p>As alterações aceitas pelo projetista voltam ao elemento de origem, e o BEM ganha detalhe com o BIM a cada fase, do estudo de massa ao edifício construído.</p>
+  </div>
+  <div class="lods">
+    <p class="eixo bim"><strong>BIM</strong> <span class="tag">[Modelo de projeto]</span></p>
+    <p class="eixo bem"><strong>BEM</strong> <span class="tag">[Modelo energético]</span></p>
+    <div class="lod" role="group" aria-labelledby="lod100" style="--c:2">
+      <h3 id="lod100">LOD 100</h3>
+      <img class="bim" src="img/lod/bim-100.svg" alt="Casa no BIM, LOD 100" width="224" height="168" loading="lazy">
+      <p class="bim-t">Massa</p>
+      <img class="setas" src="img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="img/lod/bem-100.svg" alt="A mesma casa no BEM, LOD 100" width="224" height="206" loading="lazy">
+      <p class="bem-t">Uma zona: área e volume</p>
+    </div>
+    <div class="lod" role="group" aria-labelledby="lod200" style="--c:3">
+      <h3 id="lod200">LOD 200</h3>
+      <img class="bim" src="img/lod/bim-200.svg" alt="Casa no BIM, LOD 200" width="224" height="168" loading="lazy">
+      <p class="bim-t">Forma e cobertura aproximadas</p>
+      <img class="setas" src="img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="img/lod/bem-200.svg" alt="A mesma casa no BEM, LOD 200" width="224" height="206" loading="lazy">
+      <p class="bem-t">Envoltória genérica, aberturas por % da fachada</p>
+    </div>
+    <div class="lod" role="group" aria-labelledby="lod300" style="--c:4">
+      <h3 id="lod300">LOD 300</h3>
+      <img class="bim" src="img/lod/bim-300.svg" alt="Casa no BIM, LOD 300" width="224" height="168" loading="lazy">
+      <p class="bim-t">Geometria e aberturas definidas</p>
+      <img class="setas" src="img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="img/lod/bem-300.svg" alt="A mesma casa no BEM, LOD 300" width="224" height="206" loading="lazy">
+      <p class="bem-t">Zonas por ambiente, aberturas e composições</p>
+    </div>
+    <div class="lod" role="group" aria-labelledby="lod400" style="--c:5">
+      <h3 id="lod400">LOD 400</h3>
+      <img class="bim" src="img/lod/bim-400.svg" alt="Casa no BIM, LOD 400" width="224" height="168" loading="lazy">
+      <p class="bim-t">Detalhamento para execução</p>
+      <img class="setas" src="img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="img/lod/bem-400.svg" alt="A mesma casa no BEM, LOD 400" width="224" height="206" loading="lazy">
+      <p class="bem-t">Sombreamento, contexto e camadas da parede</p>
+    </div>
+    <div class="lod" role="group" aria-labelledby="lod500" style="--c:6">
+      <h3 id="lod500">LOD 500</h3>
+      <img class="bim" src="img/lod/bim-500.svg" alt="Casa no BIM, LOD 500" width="224" height="168" loading="lazy">
+      <p class="bim-t">Como construído</p>
+      <img class="setas" src="img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="img/lod/bem-500.svg" alt="A mesma casa no BEM, LOD 500" width="224" height="206" loading="lazy">
+      <p class="bem-t">Calibrado com o consumo medido</p>
+    </div>
+  </div>
+  <p class="nota">LOD: nível de desenvolvimento do modelo. Na versão 1.0, o BeMiB não calibra o modelo com o consumo medido.</p>
+</section>
+
+<section class="caso" id="resultados">
+  <div class="wrap abre">
+    <p class="tag">[Estudo de caso]</p>
+    <h2>Muji Hut no Rio de Janeiro: três estados, números fechados.</h2>
+    <div class="cols">
+      <p>Uma Muji Hut modelada no Archicad, com uma zona de 11,22 m², simulada com o arquivo climático do Galeão. Três estados foram levados do BIM ao BEM: a referência; a intervenção N1, que troca o tijolo das paredes (λ de 0,121 para 0,439 W/m·K, conforme a INI-C); e N1 + G2, que soma a redução da largura da porta P01 de 2,49 m para 1,80 m, com a altura de 2,10 m mantida.</p>
+      <p class="dim">As três simulações finais foram executadas pelo BeMiB em 07/12/2026, com contexto de sombreamento, e são os números do dossiê.</p>
+    </div>
+  </div>
+  <div class="wrap dados">
+    <figure class="volume">
+      <img src="img/muji-hut-3d.png" alt="Volume da zona da Muji Hut com cotas, em perspectiva" loading="lazy" width="1340" height="1030">
+      <figcaption><span class="tag">[Zona]</span> O volume com as suas medidas, como o BeMiB o lê.</figcaption>
+    </figure>
+    <div class="tabela">
+      <table>
+        <thead><tr><th>Estado</th><th>Demanda térmica<span>kWh/m²·ano</span></th><th>EUI elétrica<span>kWh/m²·ano</span></th><th>B6<span>kgCO₂/m²·ano</span></th></tr></thead>
+        <tbody>
+          <tr><th>Referência</th><td>394,91</td><td>148,19</td><td>6,83</td></tr>
+          <tr><th>N1, tijolo cerâmico</th><td>405,89<span>+2,78%</span></td><td>151,33<span>+2,12%</span></td><td>6,98</td></tr>
+          <tr><th>N1 + G2, porta 1,80 m</th><td>403,88<span>+2,27%</span></td><td>150,76<span>+1,74%</span></td><td>6,95</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="wrap telas">
+    <figure>
+      <img src="img/eui-b6.png" alt="Gráfico de barras: EUI elétrica e B6 nos três estados" loading="lazy" width="1838" height="740">
+      <figcaption><span class="tag">[Gráfico]</span> EUI elétrica e B6 por estado.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/consumo-uso-final.png" alt="Gráfico de barras empilhadas: consumo por uso final nos três estados" loading="lazy" width="1838" height="640">
+      <figcaption><span class="tag">[Gráfico]</span> Consumo por uso final.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="luz wrap" id="luz">
+  <div class="abre">
+    <p class="tag">[Luz natural]</p>
+    <h2>A mesma porta também muda a luz da sala.</h2>
+    <p>No mesmo painel, o BeMiB simula a luz natural de um ano em 165 pontos da sala. Com a porta menor, a área com menos de 300 lux cresce nos dois cantos ao lado dela.</p>
+  </div>
+  <div class="plantas">
+    <figure>
+      <img src="img/luz-antes.png" alt="Planta da sala com a iluminância mediana na referência: duas células abaixo de 300 lux, no canto inferior esquerdo" loading="lazy" width="930" height="530">
+      <figcaption><span class="tag">[Referência]</span> Porta de 2,49 m.</figcaption>
+      <div class="big">98,8%<small>sDA na referência</small></div>
+    </figure>
+    <figure>
+      <img src="img/luz-depois.png" alt="Planta da sala com a iluminância mediana em N1 + G2: seis células abaixo de 300 lux, cinco no canto inferior esquerdo e uma no direito" loading="lazy" width="930" height="530">
+      <figcaption><span class="tag">[N1 + G2]</span> Porta de 1,80 m.</figcaption>
+      <div class="big">96,4%<small>sDA com a porta menor</small></div>
+    </figure>
+  </div>
+  <p class="nota">Mapas: mediana da iluminância natural entre 8h e 18h, a 0,75 m do piso. sDA, autonomia espacial de luz natural: parcela dos pontos com ao menos 300 lux em 50% das horas. A UDI, iluminância útil de luz natural entre 100 e 3000 lux, ficou em 89,6% nos dois estados. Simulações de 15/12/2026; o sDA varia um pouco a cada simulação.</p>
+</section>
+
+<section class="prova wrap" id="verificacao">
+  <div class="abre">
+    <p class="tag">[Verificação]</p>
+    <h2>Nenhum número sem contraprova.</h2>
+  </div>
+  <div class="cols">
+    <div>
+      <div class="big">0,06%<small>maior diferença entre a conta à mão e o BeMiB</small></div>
+      <p>As áreas, os volumes e as parcelas de energia do estado de referência foram conferidos à mão, face a face, contra a leitura do BeMiB.</p>
+    </div>
+    <div>
+      <div class="big">9 × 3<small>indicadores e estados, com diferenças abaixo de 0,1%</small></div>
+      <p>Uma conferência independente remontou o modelo no Grasshopper, fora do BeMiB, e comparou nove indicadores em três estados: as diferenças ficaram entre −0,008% e +0,062%, dentro da tolerância de 1%.</p>
+    </div>
+  </div>
+</section>
+
+<section class="metodo wrap" id="metodo">
+  <div class="abre">
+    <p class="tag">[Método]</p>
+    <h2>Engenharia agêntica, com auditoria humana.</h2>
+  </div>
+  <div class="cols">
+    <p>A ferramenta foi construída por engenharia agêntica: especificação escrita antes do código, contexto curado, tarefas pequenas, testes, versionamento e auditoria humana a cada marco. A escrita do código dentro desse método é programação assistida por IA, e está declarada como tal.</p>
+    <p class="dim">Todo o processo está registrado em um diário: o que a IA propôs, o que o autor decidiu e os erros da IA encontrados e corrigidos pelo caminho, tratados como evidência metodológica. As decisões de projeto, os aceites e as recusas são do autor.</p>
+  </div>
+</section>
+
+<section class="dossie wrap" id="dossie">
+  <div class="abre">
+    <p class="tag">[Dossiê gráfico]</p>
+    <h2>O dossiê, para folhear.</h2>
+  </div>
+  <div class="livro" id="livro" data-paginas="49" tabindex="0" role="group" aria-label="Dossiê gráfico em páginas espelhadas. Use as setas do teclado para folhear.">
+    <div class="livro-barra">
+      <button type="button" data-passo="-1">[Anterior]</button>
+      <button type="button" data-passo="1">[Próxima]</button>
+      <p class="livro-conta" aria-live="polite">Capa</p>
+      <button type="button" id="livro-cheia" hidden>[Tela cheia]</button>
+      <a href="arquivos/BeMiB_TFG02_dossie-grafico_R05.pdf" target="_blank" rel="noopener">[Abrir o PDF]</a>
+    </div>
+    <div class="folhas" data-capa>
+      <img class="folha" alt="" width="1300" height="1839" hidden>
+      <img class="folha" src="dossie/p01.webp" alt="Capa do dossiê gráfico: Engenharia agêntica na arquitetura" width="1300" height="1839" loading="lazy">
+    </div>
+    <div class="livro-capitulos" role="group" aria-label="Ir para">
+      <button type="button" data-pagina="6">Resumo</button>
+      <button type="button" data-pagina="10">Sumário</button>
+      <button type="button" data-pagina="14">Introdução</button>
+      <button type="button" data-pagina="16">Referencial</button>
+      <button type="button" data-pagina="24">Método</button>
+      <button type="button" data-pagina="36">Ferramenta</button>
+      <button type="button" data-pagina="40">Resultados</button>
+      <button type="button" data-pagina="46">Conclusão</button>
+      <button type="button" data-pagina="48">Referências</button>
+    </div>
+  </div>
+</section>
+
+<section class="autoria wrap" id="autoria">
+  <div class="abre">
+    <p class="tag">[Trabalho Final de Graduação] <span class="t">FAU-UFRJ · 2026.2</span></p>
+    <h2>Engenharia agêntica na arquitetura</h2>
+    <p class="sub">Criação de ferramenta bidirecional BIM–BEM para a avaliação de emissão de carbono operacional em edificações.</p>
+  </div>
+  <div class="creditos">
+    <div><p class="tag">[Autor]</p><p>Bruno Heringer</p></div>
+    <div><p class="tag">[Orientador]</p><p>Prof. Lucas Rosse Caldas</p></div>
+    <div><p class="tag">[Banca]</p><p>Aline Calazans<br>Carolina Mendonça de Freitas Mendes de Souza</p></div>
+    <div><p class="tag">[Local e ano]</p><p>Rio de Janeiro · 2026</p></div>
+  </div>
+</section>
+
+<section class="baixar wrap" id="baixar">
+  <div class="abre">
+    <p class="tag">[Baixar e ler]</p>
+    <h2>Para instalar, ler, assistir e verificar.</h2>
+  </div>
+  <ul class="materiais">
+    <li><h3>Add-on BeMiB</h3><p>Instalador para o Archicad 29, em macOS com Apple Silicon. Usa o Ladybug Tools instalado na máquina.</p><span class="placeholder">Disponível após a banca</span></li>
+    <li><h3>Repositório</h3><p>Código, especificação e diário de versões, v1.0.</p><span class="placeholder">Disponível após a banca</span></li>
+    <li><h3>Dossiê gráfico</h3><p>A versão condensada do trabalho, em formato de revista A4. O PDF abre em páginas espelhadas.</p><a class="acesso" href="arquivos/BeMiB_TFG02_dossie-grafico_R05.pdf" target="_blank" rel="noopener">Ler o PDF (7 MB)</a></li>
+    <li><h3>Texto completo do TFG</h3><p>O trabalho completo, com os apêndices e a conferência independente. Versão 2026.2 R18, 93 páginas.</p><span class="placeholder">Disponível após a banca</span></li>
+    <li><h3>Vídeo completo</h3><p>O ciclo completo, gravado no Archicad.</p><span class="placeholder">Em breve</span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="copyright">
+  <p>© 2026 Bruno Heringer – Haringer Arquitetura. Todos os direitos reservados.</p>
+  <p>Conteúdo protegido por direitos autorais. É proibido reproduzir, adaptar ou usar este material, inclusive para mineração de texto e dados ou treinamento de inteligência artificial, sem autorização expressa do autor.</p>
+  <p class="folio">FAU-UFRJ · 2026.2 · R10</p>
+</footer>
+<script src="mapas.js?v=R09"></script>
+<script src="script.js?v=R09"></script>
+</body>
+</html>
