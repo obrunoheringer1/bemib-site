@@ -122,6 +122,7 @@ nav.links a:hover { color: var(--ink); }
 .pausa:hover { color: var(--c3); }
 .pausa:focus-visible { outline: 3px solid var(--c3); outline-offset: 3px; }
 @media (min-width: 721px) { header.top { position: absolute; left: 0; right: 0; top: 0; z-index: 5; } }
+@media (min-width: 721px) { thead wbr { display: none; } }  /* a quebra das unidades é só do celular */
 
 /* Demonstração: o pitch em cima e o passo a passo logo abaixo */
 .demo { background: var(--tint); padding-top: var(--bloco); padding-bottom: var(--bloco); }
@@ -288,8 +289,9 @@ figcaption .tag { margin-right: 6px; }
 .livro [hidden] { display: none; }
 .folhas {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px;  /* o fundo aparece no vão e marca a dobra */
-  width: min(100%, max(320px, (100svh - 190px) * 420 / 297)); aspect-ratio: 420 / 297; touch-action: pan-y;
+  width: min(100%, max(320px, (100svh - 190px) * 420 / 297)); aspect-ratio: 420 / 297; touch-action: pan-y pinch-zoom;
 }
+.livro[data-ampliado] .folhas { touch-action: auto; }  /* página ampliada com os dedos: o toque passeia por ela */
 .folha { width: 100%; height: auto; aspect-ratio: 210 / 297; background: var(--paper); cursor: pointer; transition: transform 0.35s ease; }
 .folha:last-child { grid-column: 2; }
 .folhas[data-capa] .folha:last-child { transform: translateX(-50%); }  /* fechado, o livro fica no centro */
@@ -377,7 +379,8 @@ tbody tr:nth-child(even) { background: var(--tint); }
 @media (max-width: 1080px) {
   /* O menu passa para a segunda linha. */
   header.top { flex-wrap: wrap; row-gap: 12px; }
-  nav.links { order: 3; width: 100%; gap: 8px 20px; flex-wrap: wrap; }
+  nav.links { order: 3; width: 100%; gap: 0 20px; margin: -6px 0; flex-wrap: wrap; }
+  nav.links a { padding: 6px 0; }  /* área de toque maior, mesmo desenho */
   .hero { padding-top: 150px; }
   .tempos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
 }
@@ -394,6 +397,7 @@ tbody tr:nth-child(even) { background: var(--tint); }
   .lod .bem, .lod .bem-t { grid-column: 3; }
   .lod .bim, .lod .setas, .lod .bem { grid-row: 2; }
   .lod .bim-t, .lod .bem-t { grid-row: 3; }
+  .eixo .tag { font-size: 0.68rem; }
   .lod .setas { grid-column: 2; align-self: center; margin: 0; transform: rotate(90deg); }
   .problema > div { padding: 28px 24px; }
   .telas { row-gap: 40px; }
@@ -416,7 +420,24 @@ tbody tr:nth-child(even) { background: var(--tint); }
   .folhas[data-capa] .folha:last-child { transform: none; }
   .livro-conta { min-width: 0; }
   #livro-cheia { display: none; }
-  #livro-cheia:not([hidden]) + a { margin-left: 0; }
+  .livro-barra a, #livro-cheia:not([hidden]) + a { margin-left: 0; }
+  /* A tabela cabe inteira, sem rolar para o lado. */
+  table { min-width: 0; font-size: 0.85rem; }
+  thead th, tbody th, tbody td { padding: 12px 6px; }
+  thead th:first-child, tbody th { padding-left: 10px; }
+  thead th { font-size: 0.66rem; letter-spacing: 0.04em; }
+  thead th span, tbody td span { font-size: 0.72rem; }
+  thead th span { max-width: 5em; }  /* as três unidades quebram igual */
+}
+@media (max-width: 720px), (max-height: 520px) {
+  /* Na tela do celular, o peso ultraleve some: a segunda voz passa ao regular. */
+  .dim, .tag .t, .autoria .sub, thead th span, tbody td span { font-weight: 400; }
+}
+@media (max-height: 520px) {
+  /* Celular deitado: o pitch ocupa a altura da tela, o dossiê, a largura, e a barra dos mapas não tapa o mapa. */
+  .pitch-quadro { width: min(100%, (100svh - 24px) * 16 / 9); }
+  .folhas, .livro-barra { width: 100%; }
+  .mapas-barra { position: static; }
 }
 @media (max-width: 520px) {
   .kpis, .creditos { grid-template-columns: 1fr; }

@@ -233,6 +233,9 @@
   const capitulos = [...livro.querySelectorAll('[data-pagina]')], cheia = document.getElementById('livro-cheia');
   const celular = matchMedia('(max-width: 720px)');
   let pagina = 1;
+  // Com a página ampliada pelos dedos, o toque passeia por ela em vez de folhear.
+  const lupa = window.visualViewport, ampliada = () => !!lupa && lupa.scale > 1.05;
+  if (lupa) lupa.addEventListener('resize', () => livro.toggleAttribute('data-ampliado', ampliada()));
 
   const arquivo = n => `dossie/p${String(n).padStart(2, '0')}.webp`;
   // A capa fica sozinha; depois, página par à esquerda e ímpar à direita.
@@ -264,8 +267,8 @@
 
   passos.forEach(x => x.addEventListener('click', () => folhear(+x.dataset.passo)));
   capitulos.forEach(c => c.addEventListener('click', () => { abrir(+c.dataset.pagina); adiantar(); }));
-  esquerda.addEventListener('click', () => folhear(-1));
-  direita.addEventListener('click', () => folhear(1));
+  esquerda.addEventListener('click', () => { if (!ampliada()) folhear(-1); });
+  direita.addEventListener('click', () => { if (!ampliada()) folhear(1); });
   livro.addEventListener('keydown', e => {
     const acao = { ArrowRight: () => folhear(1), ArrowLeft: () => folhear(-1), Home: () => abrir(1), End: () => abrir(total) }[e.key];
     if (acao) { e.preventDefault(); acao(); }
@@ -273,7 +276,7 @@
   let inicio = null;
   folhas.addEventListener('pointerdown', e => { inicio = e.pointerType === 'touch' ? [e.clientX, e.clientY] : null; });
   folhas.addEventListener('pointerup', e => {
-    if (!inicio) return;
+    if (!inicio || ampliada()) return;
     const dx = e.clientX - inicio[0], dy = e.clientY - inicio[1];
     inicio = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) folhear(dx < 0 ? 1 : -1);
@@ -289,3 +292,9 @@
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); adiantar(); } }).observe(livro);
   abrir(1);
 })();
+
+/* Aberta a página, busca as imagens e o primeiro clipe antes do pitch, que é pesado e faria o resto esperar na fila. */
+addEventListener('load', () => {
+  document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+  document.getElementById('filme').preload = 'auto';
+});
