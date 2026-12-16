@@ -72,10 +72,17 @@
   aplicar();
 })();
 
-/* Pitch: tem som, então só começa quando alguém pede. Ao sair da tela, pausa, para não falar por cima do passo a passo. */
+/* Pitch: tem som, então só começa quando alguém pede. Ao sair da tela, pausa, para não falar por cima do passo a passo,
+   e larga o download, que é pesado e faria os clipes esperarem na fila. Na volta, retoma do mesmo ponto. */
 (() => {
   const pitch = document.getElementById('pitch-video');
   const assistir = document.getElementById('pitch-assistir');
+  const fonte = pitch.getAttribute('src');
+  let ponto = 0, aVista = true;
+
+  const inteiro = () => pitch.buffered.length > 0 && pitch.buffered.end(pitch.buffered.length - 1) > pitch.duration - 1;
+  // Em tela cheia ou na janela flutuante, a página pode rolar por trás: o vídeo segue.
+  const solto = () => [document.pictureInPictureElement, document.fullscreenElement].includes(pitch) || pitch.webkitDisplayingFullscreen;
 
   function iniciar() {
     pitch.controls = true;
@@ -87,8 +94,17 @@
   assistir.hidden = false;
   assistir.addEventListener('click', iniciar);
   pitch.addEventListener('click', () => { if (!pitch.controls) iniciar(); });
+  function largar() {
+    if (aVista || !pitch.controls || !pitch.hasAttribute('src') || inteiro()) return;
+    ponto = pitch.currentTime;
+    pitch.removeAttribute('src');
+    pitch.load();
+  }
+  pitch.addEventListener('pause', largar);  // depois do aviso, para os controles mostrarem que parou
   new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting && document.pictureInPictureElement !== pitch) pitch.pause();
+    aVista = e.isIntersecting || solto();
+    if (!aVista) { if (pitch.paused) largar(); else pitch.pause(); }
+    else if (!pitch.hasAttribute('src')) pitch.src = `${fonte}#t=${ponto.toFixed(2)}`;
   }).observe(pitch);
 })();
 
