@@ -1,8 +1,8 @@
 # Site do BeMiB
 
-Página do BeMiB, add-on para o Archicad 29 que liga BIM e BEM nos dois sentidos. Trabalho Final de Graduação, FAU-UFRJ, 2026.
+Página do BeMiB, add-on para o Archicad 29 que liga BIM e BEM nos dois sentidos. Foi parte de um trabalho final, orientado pelo Prof. Lucas Rosse Caldas.
 
-https://obrunoheringer1.github.io/bemib-site/
+https://obrunoheringer1.github.io/bemib-site/ · [English](en/) · [中文](zh/)
 
 Site feito com programação assistida por IA (Claude, Anthropic), com decisões e revisão do autor.
 

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista de espera · BeMiB</title>
+<meta name="description" content="Entre na lista de espera do BeMiB, o add-on que liga BIM e BEM dentro do Archicad 29.">
+<meta name="author" content="Bruno Heringer">
+<meta name="copyright" content="© 2026 Bruno Heringer – Haringer Arquitetura">
+<meta name="robots" content="noindex, noai, noimageai">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Lista de espera do BeMiB">
+<meta property="og:description" content="O add-on que liga BIM e BEM dentro do Archicad 29. Veja o trailer e entre na lista.">
+<meta property="og:url" content="https://obrunoheringer1.github.io/bemib-site/lista/">
+<meta property="og:image" content="https://obrunoheringer1.github.io/bemib-site/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="tdm-reservation" content="1">
+<link rel="alternate" hreflang="pt-BR" href="https://obrunoheringer1.github.io/bemib-site/lista/">
+<link rel="alternate" hreflang="en" href="https://obrunoheringer1.github.io/bemib-site/en/waitlist/">
+<link rel="alternate" hreflang="zh-CN" href="https://obrunoheringer1.github.io/bemib-site/zh/waitlist/">
+<link rel="alternate" hreflang="x-default" href="https://obrunoheringer1.github.io/bemib-site/lista/">
+<link rel="icon" href="../img/icone.svg">
+<link rel="stylesheet" href="../style.css?v=R18">
+<link rel="stylesheet" href="lista.css?v=R18">
+</head>
+<body class="pagina-lista">
+<!--
+Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer Arquitetura.
+É proibido reproduzir, adaptar ou usar este material, inclusive para mineração de texto e dados ou treinamento de inteligência artificial, sem autorização expressa do autor.
+-->
+
+<header class="top wrap">
+  <a class="marca" href="../" aria-label="BeMiB, página inicial"><img src="../img/logo.svg" alt="BeMiB, by Bruno Heringer" width="564" height="188"></a>
+  <p class="idiomas" role="group" aria-label="Idioma"><a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="true">PT</a> <a href="../en/waitlist/" lang="en" hreflang="en">EN</a> <a href="../zh/waitlist/" lang="zh-CN" hreflang="zh-CN">中文</a></p>
+  <a class="btn btn--ghost" href="../">Voltar ao site</a>
+</header>
+
+<main class="lista wrap">
+
+<div class="lista-video">
+  <p class="tag">[Lista de espera]</p>
+  <h1>Entre na lista de espera do BeMiB.</h1>
+  <p class="chamada">O add-on ainda não foi liberado. Deixe seus dados e receba o aviso.</p>
+  <figure class="pitch">
+    <div class="pitch-quadro">
+      <video id="pitch-video" src="../video/pitch.mp4?v=R08" poster="../video/pitch.jpg?v=R08" width="1920" height="1080" playsinline controls preload="metadata">
+        <track kind="captions" srclang="pt-BR" label="Português" src="../video/pitch.vtt?v=R08">
+      </video>
+      <button class="btn assistir" id="pitch-assistir" type="button" hidden>Assistir, 2 min</button>
+    </div>
+    <figcaption>O problema, a ferramenta e o ciclo completo: ler, simular e decidir. Com narração. Voz: OmniVoice. <button class="pausa" id="pitch-legenda" type="button" aria-pressed="false" hidden>[Ligar legenda]</button></figcaption>
+  </figure>
+</div>
+
+<div class="cadastro">
+  <form id="cadastro" method="post" novalidate>
+    <h2>Seus dados</h2>
+    <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" type="text" maxlength="120" autocomplete="name" required></div>
+    <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" maxlength="160" autocomplete="email" inputmode="email" required></div>
+    <div class="campo"><label for="atuacao">Atuação</label>
+      <select id="atuacao" name="atuacao" required><option value="">Escolha</option><option>Arquitetura</option><option>Engenharia</option><option>Estudante</option><option>Ensino ou pesquisa</option><option>Escritório ou construtora</option><option>Outra</option></select></div>
+    <div class="par">
+      <div class="campo"><label for="instituicao">Instituição <span>(opcional)</span></label><input id="instituicao" name="instituicao" type="text" maxlength="120" autocomplete="organization"></div>
+      <div class="campo"><label for="cidade">Cidade <span>(opcional)</span></label><input id="cidade" name="cidade" type="text" maxlength="80" autocomplete="address-level2"></div>
+    </div>
+    <div class="campo"><label for="computador">Computador</label>
+      <select id="computador" name="computador" required><option value="">Escolha</option><option>Mac com Apple Silicon (M1 ou mais novo)</option><option>Mac com Intel</option><option>Windows</option></select>
+      <p class="nota-campo" id="nota-computador" hidden>Por enquanto, o BeMiB só funciona em Mac com Apple Silicon. Você entra na lista mesmo assim.</p></div>
+    <div class="campo"><label for="archicad">Versão do Archicad</label>
+      <select id="archicad" name="archicad" required><option value="">Escolha</option><option>Archicad 29</option><option>Archicad 28 ou anterior</option><option>Ainda não uso o Archicad</option></select></div>
+    <div class="campo"><label for="uso">Como pretende usar o BeMiB? <span>(opcional)</span></label><textarea id="uso" name="uso" rows="2" maxlength="500"></textarea></div>
+    <div class="nao-preencher" aria-hidden="true"><label>Não preencha <input name="site" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <div class="campo autorizo"><input id="autorizo" name="autorizo" type="checkbox" required><label for="autorizo">Autorizo Bruno Heringer a guardar estes dados para me avisar sobre o BeMiB e me convidar para testes.</label></div>
+    <button class="btn" type="submit" disabled>Entrar na lista</button>
+    <p class="aviso" id="aviso" role="alert"></p>
+    <noscript><p class="aviso">O cadastro precisa de JavaScript.</p></noscript>
+  </form>
+
+  <div id="pronto" role="status" tabindex="-1" hidden>
+    <p class="tag">[Pronto]</p>
+    <h2 id="pronto-titulo">Você está na lista.</h2>
+    <p id="pronto-texto"></p>
+    <p><a class="acesso" href="../">Voltar ao site</a></p>
+  </div>
+
+  <details class="privacidade">
+    <summary>Como seus dados são guardados</summary>
+    <p>Quem guarda é Bruno Heringer, autor do BeMiB, numa planilha privada no Google Drive. Os servidores do Google podem ficar fora do Brasil.</p>
+    <p>Os dados servem só para avisar quando o BeMiB for liberado e para convidar para testes. Não são vendidos nem repassados.</p>
+    <p>Eles ficam guardados até você sair da lista ou até 12 meses depois da liberação.</p>
+  </details>
+  <details class="privacidade" id="sair">
+    <summary>Quero sair da lista</summary>
+    <form id="saida" method="post" novalidate>
+      <div class="campo"><label for="saida-email">E-mail cadastrado</label><input id="saida-email" name="email" type="email" maxlength="160" autocomplete="email" inputmode="email" required></div>
+      <button class="btn btn--claro" type="submit" disabled>Apagar meus dados</button>
+      <p class="aviso" id="saida-aviso" role="alert"></p>
+    </form>
+  </details>
+</div>
+
+</main>
+
+<footer class="copyright">
+  <p class="credito">O BeMiB foi parte de um trabalho final, orientado pelo Prof. Lucas Rosse Caldas.</p>
+  <p>© 2026 Bruno Heringer – Haringer Arquitetura. Todos os direitos reservados.</p>
+  <p>Conteúdo protegido por direitos autorais. É proibido reproduzir, adaptar ou usar este material, inclusive para mineração de texto e dados ou treinamento de inteligência artificial, sem autorização expressa do autor.</p>
+</footer>
+
+<script src="../trailer.js?v=R18"></script>
+<script src="lista.js?v=R18"></script>
+</body>
+</html>

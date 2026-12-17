@@ -1,4 +1,45 @@
-/* Demonstração em quatro tempos · © 2026 Bruno Heringer – Haringer Arquitetura */
+/* Página principal do site do BeMiB · © 2026 Bruno Heringer – Haringer Arquitetura */
+
+/* Textos que o código escreve na página, por idioma. Os da própria página estão no HTML. */
+const LINGUA = document.documentElement.lang;
+const RAIZ = new URL('.', document.currentScript.src).href;   // a pasta do site: as páginas em outros idiomas ficam um nível abaixo
+const T = {
+  'pt-BR': {
+    momentos: ['Geometria lida do Archicad', 'Porta P01: de 2,49 para 1,80 m', 'Luz natural, mediana das 8h às 18h'],
+    reproduzir: '[Reproduzir]', pausar: '[Pausar]', reproduzirPrevia: 'Reproduzir a prévia', pausarPrevia: 'Pausar a prévia',
+    dicaSaldo: (cdd, hdd, saldo) => `CDD ${cdd} · HDD ${hdd}\nsaldo ${saldo} graus-dia`,
+    dicaRazao: (a, b, v) => `razão ${a} → ${b}\nvariação ${v}`,
+    leitura: (saldo, cdd, hdd, a, b, v) => `Saldo médio de ${saldo} graus-dia por ano (CDD ${cdd}, HDD ${hdd}). Razão de ${a} para ${b}, variação de ${v}.`,
+    pequeno: ' Pequeno demais para aparecer no mapa.',
+    pagina: n => `Página ${n} do dossiê gráfico`, capa: 'Capa',
+    dupla: (a, b, total) => `Páginas ${a} e ${b} de ${total}`, uma: (n, total) => `Página ${n} de ${total}`,
+    telaCheia: '[Tela cheia]', sairTelaCheia: '[Sair da tela cheia]',
+  },
+  'en': {
+    momentos: ['Geometry read from Archicad', 'Door P01: from 2.49 to 1.80 m', 'Daylight, median from 8 a.m. to 6 p.m.'],
+    reproduzir: '[Play]', pausar: '[Pause]', reproduzirPrevia: 'Play the preview', pausarPrevia: 'Pause the preview',
+    dicaSaldo: (cdd, hdd, saldo) => `CDD ${cdd} · HDD ${hdd}\nbalance ${saldo} °C-days`,
+    dicaRazao: (a, b, v) => `ratio ${a} → ${b}\nchange ${v}`,
+    leitura: (saldo, cdd, hdd, a, b, v) => `Average balance of ${saldo} °C-days per year (CDD ${cdd}, HDD ${hdd}). Ratio from ${a} to ${b}, a change of ${v}.`,
+    pequeno: ' Too small to show on the map.',
+    pagina: n => `Page ${n} of the dossier, in Portuguese`, capa: 'Cover',
+    dupla: (a, b, total) => `Pages ${a} and ${b} of ${total}`, uma: (n, total) => `Page ${n} of ${total}`,
+    telaCheia: '[Full screen]', sairTelaCheia: '[Exit full screen]',
+  },
+  'zh-CN': {
+    momentos: ['从 Archicad 读取的几何模型', '门 P01：宽度从 2.49 m 改为 1.80 m', '自然采光，8 时至 18 时的中位数'],
+    reproduzir: '[播放]', pausar: '[暂停]', reproduzirPrevia: '播放预览', pausarPrevia: '暂停预览',
+    dicaSaldo: (cdd, hdd, saldo) => `CDD ${cdd} · HDD ${hdd}\n差值 ${saldo} 度日`,
+    dicaRazao: (a, b, v) => `比值 ${a} → ${b}\n变化 ${v}`,
+    leitura: (saldo, cdd, hdd, a, b, v) => `平均差值 ${saldo} 度日/年（CDD ${cdd}，HDD ${hdd}）。比值从 ${a} 变为 ${b}，变化 ${v}。`,
+    pequeno: '面积太小，地图上无法显示。',
+    pagina: n => `图册第 ${n} 页（葡萄牙语）`, capa: '封面',
+    dupla: (a, b, total) => `第 ${a}、${b} 页，共 ${total} 页`, uma: (n, total) => `第 ${n} 页，共 ${total} 页`,
+    telaCheia: '[全屏]', sairTelaCheia: '[退出全屏]',
+  },
+}[LINGUA];
+
+/* Demonstração em quatro tempos */
 (() => {
   const filme = document.getElementById('filme');
   const legenda = document.getElementById('filme-legenda');
@@ -18,8 +59,8 @@
     const n = tempos[i] && tempos[i].dataset.clipe;
     if (!n || n in guardados || (navigator.connection && navigator.connection.saveData)) return;
     guardados[n] = '';
-    new Image().src = `video/${n}.jpg`;
-    fetch(`video/${n}.mp4`).then(r => r.ok ? r.blob() : Promise.reject())
+    new Image().src = `${RAIZ}video/${n}.jpg`;
+    fetch(`${RAIZ}video/${n}.mp4`).then(r => r.ok ? r.blob() : Promise.reject())
       .then(b => { guardados[n] = URL.createObjectURL(b); adiantar(i + 1); })
       .catch(() => { delete guardados[n]; });
   }
@@ -29,8 +70,8 @@
     const t = tempos[i];
     tempos.forEach(x => x.setAttribute('aria-pressed', x === t));
     legenda.textContent = t.dataset.legenda;
-    filme.poster = `video/${t.dataset.clipe}.jpg`;
-    filme.src = guardados[t.dataset.clipe] || `video/${t.dataset.clipe}.mp4`;
+    filme.poster = `${RAIZ}video/${t.dataset.clipe}.jpg`;
+    filme.src = guardados[t.dataset.clipe] || `${RAIZ}video/${t.dataset.clipe}.mp4`;
     barra();
     if (iniciar) tocar();
   }
@@ -41,7 +82,7 @@
   // Se o navegador não aceitar a cópia guardada, volta ao arquivo do site.
   filme.addEventListener('error', () => {
     const n = tempos[atual].dataset.clipe;
-    if (guardados[n] && filme.src.startsWith('blob:')) { guardados[n] = `video/${n}.mp4`; abrir(atual, true); }
+    if (guardados[n] && filme.src.startsWith('blob:')) { guardados[n] = `${RAIZ}video/${n}.mp4`; abrir(atual, true); }
   });
   filme.addEventListener('play', () => { pausadoPeloVisitante = false; });
   filme.addEventListener('pause', () => { if (!saiuDaTela && !filme.ended) pausadoPeloVisitante = true; });
@@ -62,17 +103,17 @@
   const legenda = document.getElementById('previa-legenda');
   const pausa = document.getElementById('previa-pausa');
   const MOMENTOS = [
-    [0, 'Geometria lida do Archicad'],
-    [8, 'Porta P01: de 2,49 para 1,80 m'],
-    [15, 'Luz natural, mediana das 8h às 18h'],
-    [27.3, 'Geometria lida do Archicad'],
+    [0, T.momentos[0]],
+    [8, T.momentos[1]],
+    [15, T.momentos[2]],
+    [27.3, T.momentos[0]],
   ];
   let parada = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let visivel = true;
 
   function rotular() {
-    pausa.textContent = parada ? '[Reproduzir]' : '[Pausar]';
-    pausa.setAttribute('aria-label', parada ? 'Reproduzir a prévia' : 'Pausar a prévia');
+    pausa.textContent = parada ? T.reproduzir : T.pausar;
+    pausa.setAttribute('aria-label', parada ? T.reproduzirPrevia : T.pausarPrevia);
   }
   function aplicar() {
     if (parada || !visivel) previa.pause();
@@ -90,42 +131,6 @@
   aplicar();
 })();
 
-/* Pitch: tem som, então só começa quando alguém pede. Ao sair da tela, pausa, para não falar por cima do passo a passo,
-   e larga o download, que é pesado e faria os clipes esperarem na fila. Na volta, retoma do mesmo ponto. */
-(() => {
-  const pitch = document.getElementById('pitch-video');
-  const assistir = document.getElementById('pitch-assistir');
-  const fonte = pitch.getAttribute('src');
-  let ponto = 0, aVista = true;
-
-  const inteiro = () => pitch.buffered.length > 0 && pitch.buffered.end(pitch.buffered.length - 1) > pitch.duration - 1;
-  // Em tela cheia ou na janela flutuante, a página pode rolar por trás: o vídeo segue.
-  const solto = () => [document.pictureInPictureElement, document.fullscreenElement].includes(pitch) || pitch.webkitDisplayingFullscreen;
-
-  function iniciar() {
-    pitch.controls = true;
-    assistir.hidden = true;
-    pitch.play().catch(() => {});
-    pitch.focus({ preventScroll: true });
-  }
-  pitch.controls = false;
-  assistir.hidden = false;
-  assistir.addEventListener('click', iniciar);
-  pitch.addEventListener('click', () => { if (!pitch.controls) iniciar(); });
-  function largar() {
-    if (aVista || !pitch.controls || !pitch.hasAttribute('src') || inteiro()) return;
-    ponto = pitch.currentTime;
-    pitch.removeAttribute('src');
-    pitch.load();
-  }
-  pitch.addEventListener('pause', largar);  // depois do aviso, para os controles mostrarem que parou
-  new IntersectionObserver(([e]) => {
-    aVista = e.isIntersecting || solto();
-    if (!aVista) { if (pitch.paused) largar(); else pitch.pause(); }
-    else if (!pitch.hasAttribute('src')) pitch.src = `${fonte}#t=${ponto.toFixed(2)}`;
-  }).observe(pitch);
-})();
-
 /* Clima: os dois mapas de graus-dia, desenhados a partir de mapas.js. Andam juntos: país e aproximação valem para os dois. */
 (() => {
   const M = window.MAPAS, raiz = document.getElementById('mapas');
@@ -133,7 +138,7 @@
   const seletor = document.getElementById('pais'), leitura = document.getElementById('pais-leitura');
   const botoes = [...raiz.querySelectorAll('[data-zoom]')];
   const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
-  const fmt = (v, c = 0) => Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+  const fmt = (v, c = 0) => Math.abs(v).toLocaleString(LINGUA, { minimumFractionDigits: c, maximumFractionDigits: c });
   const sinal = (v, c) => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(v, c);
   const criar = (tag, atributos, pai) => {
     const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -141,11 +146,12 @@
     pai.append(e);
     return e;
   };
+  const NOMES = window.NOMES || {};                        // nomes dos países nos outros idiomas; em português, vêm com os dados
   const paises = new Map(M.paises.map(([id, nome, cdd, hdd, saldo, classe, r0, r1, varia, cor, forma]) =>
-    [id, { id, nome, cdd, hdd, saldo, r0, r1, varia, forma, cor: [M.classes[classe], cor] }]));
+    [id, { id, nome: NOMES[id] || nome, cdd, hdd, saldo, r0, r1, varia, forma, cor: [M.classes[classe], cor] }]));
   const DICA = [
-    p => `CDD ${fmt(p.cdd)} · HDD ${fmt(p.hdd)}\nsaldo ${sinal(p.saldo)} graus-dia`,
-    p => `razão ${sinal(p.r0, 3)} → ${sinal(p.r1, 3)}\nvariação ${sinal(p.varia, 3)}`,
+    p => T.dicaSaldo(fmt(p.cdd), fmt(p.hdd), sinal(p.saldo)),
+    p => T.dicaRazao(sinal(p.r0, 3), sinal(p.r1, 3), sinal(p.varia, 3)),
   ];
   const vista = { k: 1, x: 0, y: 0 };
   let mapas = [], escolhido = null;
@@ -171,7 +177,7 @@
     if (!p) return;
     seletor.value = id;
     destacar('marca', p);
-    leitura.textContent = `Saldo médio de ${sinal(p.saldo)} graus-dia por ano (CDD ${fmt(p.cdd)}, HDD ${fmt(p.hdd)}). Razão de ${sinal(p.r0, 3)} para ${sinal(p.r1, 3)}, variação de ${sinal(p.varia, 3)}.` + (p.forma ? '' : ' Pequeno demais para aparecer no mapa.');
+    leitura.textContent = T.leitura(sinal(p.saldo), fmt(p.cdd), fmt(p.hdd), sinal(p.r0, 3), sinal(p.r1, 3), sinal(p.varia, 3)) + (p.forma ? '' : T.pequeno);
   }
 
   function montar(quadro, n) {
@@ -183,13 +189,14 @@
     for (const p of paises.values()) if (p.forma) formas[p.id] = criar('path', { d: p.forma, fill: p.cor[n], 'data-i': p.id }, mundo);
     for (const [id] of M.inverteram) { formas[id].setAttribute('class', 'inverteu'); mundo.append(formas[id]); }
     const marca = criar('path', { class: 'marca' }, mundo), sobre = criar('path', { class: 'sobre' }, mundo);
-    const rotulos = n === 0 ? [] : M.inverteram.map(([, nome, texto, x, y, dx, dy, lado]) => {
+    const rotulos = n === 0 ? [] : M.inverteram.map(([id, , , x, y, dx, dy, lado]) => {
+      const p = paises.get(id);
       const g = criar('g', { class: 'rotulo' }, svg);
       criar('line', { x2: dx, y2: dy }, g);
       criar('circle', { r: 2.4 }, g);
       const t = criar('text', { x: dx + 5 * lado, y: dy + 4, 'text-anchor': lado > 0 ? 'start' : 'end' }, g);
-      criar('tspan', {}, t).textContent = nome;
-      t.append(' ' + texto);
+      criar('tspan', {}, t).textContent = p.nome;
+      t.append(` ${sinal(p.r0, 2)} → ${sinal(p.r1, 2)}`);
       return { g, x, y };
     });
     const dica = document.createElement('p');
@@ -243,7 +250,8 @@
   const perto = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     perto.disconnect();
-    for (const p of paises.values()) seletor.add(new Option(p.nome, p.id));
+    const ordem = new Intl.Collator(LINGUA);
+    for (const p of [...paises.values()].sort((a, b) => ordem.compare(a.nome, b.nome))) seletor.add(new Option(p.nome, p.id));
     mapas = [...raiz.querySelectorAll('.mapa-quadro')].map(montar);
     ver(1, 0, 0);
     escolher('BRA');
@@ -271,16 +279,16 @@
   const lupa = window.visualViewport, ampliada = () => !!lupa && lupa.scale > 1.05;
   if (lupa) lupa.addEventListener('resize', () => livro.toggleAttribute('data-ampliado', ampliada()));
 
-  const arquivo = n => `dossie/p${String(n).padStart(2, '0')}.webp`;
+  const arquivo = n => `${RAIZ}dossie/p${String(n).padStart(2, '0')}.webp`;
   // A capa fica sozinha; depois, página par à esquerda e ímpar à direita.
   const abertas = p => celular.matches || p === 1 ? [0, p] : [p - p % 2, p - p % 2 + 1];
   function seguinte(d) { const [a, b] = abertas(pagina); return d > 0 ? b + 1 : (a || b) - 1; }
 
   function por(img, n) {
     img.hidden = !n;
-    if (!n || img.getAttribute('src') === arquivo(n)) return;
+    if (!n || img.src === arquivo(n)) return;
     img.src = arquivo(n);
-    img.alt = `Página ${n} do dossiê gráfico`;
+    img.alt = T.pagina(n);
   }
   function adiantar() {
     const n = seguinte(1);
@@ -292,7 +300,7 @@
     por(esquerda, a);
     por(direita, b);
     folhas.toggleAttribute('data-capa', !a);
-    conta.textContent = pagina === 1 ? 'Capa' : a ? `Páginas ${a} e ${b} de ${total}` : `Página ${b} de ${total}`;
+    conta.textContent = pagina === 1 ? T.capa : a ? T.dupla(a, b, total) : T.uma(b, total);
     passos.forEach(x => { const n = seguinte(+x.dataset.passo); x.disabled = n < 1 || n > total; });
     const atual = capitulos.filter(c => +c.dataset.pagina <= b).pop();
     capitulos.forEach(c => c.toggleAttribute('aria-current', c === atual));
@@ -321,7 +329,7 @@
   if (livro.requestFullscreen) {
     cheia.hidden = false;
     cheia.addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : livro.requestFullscreen().catch(() => {}));
-    document.addEventListener('fullscreenchange', () => { cheia.textContent = document.fullscreenElement === livro ? '[Sair da tela cheia]' : '[Tela cheia]'; });
+    document.addEventListener('fullscreenchange', () => { cheia.textContent = document.fullscreenElement === livro ? T.sairTelaCheia : T.telaCheia; });
   }
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); adiantar(); } }).observe(livro);
   abrir(1);

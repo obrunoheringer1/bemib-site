@@ -1,0 +1,72 @@
+/* Lista de espera do BeMiB: o trailer e o cadastro. Usa as cores e as letras de ../style.css.
+   © 2026 Bruno Heringer – Haringer Arquitetura */
+.pagina-lista header.top { position: static; }
+.pagina-lista .idiomas { margin-left: auto; }
+.lista {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px var(--gutter); align-items: start;
+  padding-top: 20px; padding-bottom: var(--bloco);
+}
+.lista-video { position: sticky; top: 24px; }   /* o vídeo acompanha quem preenche */
+.lista h1 { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1; letter-spacing: -0.02em; max-width: 14ch; margin-top: 16px; }
+.chamada { font-size: 1.05rem; max-width: 46ch; margin-top: 18px; }
+.lista figure { margin-top: 28px; }
+.lista video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #FDFDFD; }
+.lista figcaption .pausa { margin-left: 0; }
+
+.cadastro { background: var(--tint); padding: 28px clamp(20px, 2.4vw, 36px) 24px; }
+.cadastro h2 { font-size: 1.5rem; line-height: 1.15; letter-spacing: 0; margin: 0; }
+.campo { margin-top: 16px; }
+.campo label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+.campo label span { font-weight: 400; color: var(--secondary); }
+.par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; align-items: end; }
+.campo input:not([type="checkbox"]), .campo select, .campo textarea {
+  display: block; width: 100%; font: inherit; font-size: 1rem; line-height: 1.4; color: var(--ink); background-color: var(--paper);
+  border: 0; border-radius: 0; padding: 12px 14px;
+}
+.campo select {
+  -webkit-appearance: none; appearance: none; padding-right: 38px; text-overflow: ellipsis; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px;
+}
+.campo textarea { resize: vertical; min-height: 68px; }
+.campo :is(input, select, textarea):focus-visible, .cadastro button:focus-visible, .cadastro summary:focus-visible { outline: 3px solid var(--c3); outline-offset: 2px; }
+.campo [aria-invalid="true"] { outline: 2px solid var(--c2); outline-offset: 0; }
+.erro-campo, .nota-campo { font-size: 0.85rem; margin-top: 6px; }
+.erro-campo { font-weight: 600; color: var(--c2); }
+.nota-campo { color: var(--secondary); }
+.autorizo { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 12px; margin-top: 22px; }
+.autorizo input { width: 22px; height: 22px; accent-color: var(--ink); cursor: pointer; }
+.autorizo label { font-weight: 400; line-height: 1.45; margin: 0; cursor: pointer; }
+.autorizo .erro-campo { grid-column: 2; }
+.nao-preencher { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.cadastro button.btn { font-family: var(--text); border: 0; cursor: pointer; margin-top: 22px; }
+.cadastro form > button.btn:disabled { background: #8A8A8A; color: #FFF; cursor: default; }
+.btn--claro { color: var(--ink); background: var(--paper); }
+.btn--claro:hover { background: #E9E9E9; }
+.aviso:not(:empty) { font-size: 0.9rem; font-weight: 600; margin-top: 14px; }
+#pronto { outline: none; }
+#pronto h2 { font-size: 2rem; margin-top: 14px; }
+#pronto p:not(.tag) { margin-top: 14px; }
+.pagina-lista .copyright .credito { margin-bottom: 14px; text-wrap: balance; }
+.pagina-lista .copyright .credito + p { color: var(--ink); margin-top: 0; }
+.privacidade { font-size: 0.85rem; margin-top: 18px; }
+.privacidade + .privacidade { margin-top: 4px; }
+.privacidade summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.privacidade p { color: var(--secondary); margin-top: 8px; }
+.privacidade[open] { padding-bottom: 10px; }
+
+@media (max-width: 960px) {
+  .lista { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 4px; }
+  .lista-video { position: static; }
+}
+@media (max-width: 520px) {
+  /* Os idiomas vão para a segunda linha; a marca e a volta ao site ficam na primeira. */
+  .pagina-lista header.top { flex-wrap: wrap; row-gap: 0; }
+  .pagina-lista .idiomas { order: 3; width: 100%; justify-content: flex-end; }
+  .par { grid-template-columns: minmax(0, 1fr); }
+  .cadastro { margin-left: calc(-1 * var(--margin-l)); margin-right: calc(-1 * var(--margin-r)); padding: 28px var(--margin-r) 28px var(--margin-l); }
+  .cadastro form > button.btn { width: 100%; }
+}
+
+:lang(zh) .lista h1 { max-width: 11em; line-height: 1.2; letter-spacing: 0; }
+:lang(zh) .chamada { max-width: 26em; }

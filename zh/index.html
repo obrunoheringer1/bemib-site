@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeMiB · BEM 就在 Archicad 里，双向联动</title>
+<meta name="description" content="BeMiB：适用于 Archicad 29 的插件，双向连接 BIM 与 BEM，用于评估建筑的运行碳排放。">
+<meta name="author" content="Bruno Heringer">
+<meta name="copyright" content="© 2026 Bruno Heringer – Haringer Arquitetura">
+<meta name="robots" content="noindex, noai, noimageai">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="BeMiB · BEM 就在 Archicad 里，双向联动">
+<meta property="og:description" content="适用于 Archicad 29 的插件，双向连接 BIM 与 BEM。">
+<meta property="og:url" content="https://obrunoheringer1.github.io/bemib-site/zh/">
+<meta property="og:image" content="https://obrunoheringer1.github.io/bemib-site/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="tdm-reservation" content="1">
+<link rel="alternate" hreflang="pt-BR" href="https://obrunoheringer1.github.io/bemib-site/">
+<link rel="alternate" hreflang="en" href="https://obrunoheringer1.github.io/bemib-site/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://obrunoheringer1.github.io/bemib-site/zh/">
+<link rel="alternate" hreflang="x-default" href="https://obrunoheringer1.github.io/bemib-site/">
+<link rel="icon" href="../img/icone.svg">
+<link rel="stylesheet" href="../style.css?v=R18">
+</head>
+<body>
+<!--
+Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer Arquitetura.
+É proibido reproduzir, adaptar ou usar este material, inclusive para mineração de texto e dados ou treinamento de inteligência artificial, sem autorização expressa do autor.
+-->
+
+<header class="top wrap">
+  <a class="marca" href="#topo" aria-label="BeMiB，首页"><img src="../img/logo.svg" alt="BeMiB, by Bruno Heringer" width="564" height="188"></a>
+  <div class="menu">
+    <nav class="links" aria-label="页面导航">
+      <a href="#como">工作原理</a>
+      <a href="#porque">为什么</a>
+      <a href="#clima">气候</a>
+      <a href="#resultados">结果</a>
+      <a href="#luz">自然采光</a>
+      <a href="#metodo">方法</a>
+      <a href="#dossie">图册</a>
+      <a href="#autoria">作者</a>
+    </nav>
+    <p class="idiomas" role="group" aria-label="语言"><a href="../" lang="pt-BR" hreflang="pt-BR">PT</a> <a href="../en/" lang="en" hreflang="en">EN</a> <a href="./" lang="zh-CN" hreflang="zh-CN" aria-current="true">中文</a></p>
+  </div>
+  <div class="topo-acoes">
+    <a class="btn btn--ghost" href="#dossie">阅读</a>
+    <a class="btn" href="waitlist/">等候名单</a>
+  </div>
+</header>
+
+<main id="topo">
+
+<section class="hero">
+  <div class="hero-texto wrap">
+    <p class="tag">[插件] <span class="t">Archicad 29 · Honeybee · EnergyPlus</span></p>
+    <h1 class="fluxo">
+      <span class="so-leitor">BIM 与 BEM，双向联动</span>
+      <svg viewBox="0 0 263.4 318" aria-hidden="true" focusable="false">
+        <path d="M38.1 100L0 100L0 0L42.4 0Q55.9 0 63.7 7.9Q71.9 15.6 71.9 26.9Q71.9 39.4 61 45.9L61 46Q67.6 48.7 71.6 54.8Q75.6 60.9 75.6 68.9Q75.6 83.1 66.9 91.7Q58.1 100 38.1 100zM19.3 56L19.3 82.1L42.6 82.1Q56.3 82.1 56.3 68.9Q56.3 62.7 52.6 59.4Q49 56 42.7 56zM19.3 17.9L19.3 40.3L40 40.3Q46 40.3 49.3 37.5Q52.6 34.7 52.6 29.3Q52.6 17.9 40 17.9zM107.7 100L88.4 100L88.4 0L107.7 0zM145 100L126.3 100L126.3 0L146.1 0L175.1 64.9L175.4 64.9L204.4 0L224.4 0L224.4 100L205.6 100L205.6 38.6L205.3 38.6L176.9 100L173.7 100L145.3 38.6L145 38.6z"/>
+        <path d="M112.7 198v-58h-8.5l10.5-20 10.5 20h-8.5v58z"/>
+        <path class="bem" d="M146.7 120v58h-8.5l10.5 20 10.5-20h-8.5v-58z"/>
+        <path class="bem" transform="translate(0 218)" d="M38.1 100L0 100L0 0L42.4 0Q55.9 0 63.7 7.9Q71.9 15.6 71.9 26.9Q71.9 39.4 61 45.9L61 46Q67.6 48.7 71.6 54.8Q75.6 60.9 75.6 68.9Q75.6 83.1 66.9 91.7Q58.1 100 38.1 100zM19.3 56L19.3 82.1L42.6 82.1Q56.3 82.1 56.3 68.9Q56.3 62.7 52.6 59.4Q49 56 42.7 56zM19.3 17.9L19.3 40.3L40 40.3Q46 40.3 49.3 37.5Q52.6 34.7 52.6 29.3Q52.6 17.9 40 17.9zM151 100L87.7 100L87.7 0L151 0L151 17.9L107 17.9L107 40.3L147 40.3L147 57.4L107 57.4L107 82.1L151 82.1zM184 100L165.3 100L165.3 0L185.1 0L214.1 64.9L214.4 64.9L243.4 0L263.4 0L263.4 100L244.6 100L244.6 38.6L244.3 38.6L215.9 100L212.7 100L184.3 38.6L184 38.6z"/>
+      </svg>
+    </h1>
+    <p class="frase">BEM 就在&nbsp;Archicad&nbsp;里，<span>双向联动。</span></p>
+    <p class="lead">本插件以人工智能辅助编程开发，采用有文档记录的智能体工程方法。AI 提出建议，由作者决策并核查，每一步都留有记录。</p>
+    <div class="acoes">
+      <a class="btn" href="#pitch">观看演示</a>
+      <a class="btn btn--ghost" href="#dossie">阅读图册</a>
+    </div>
+  </div>
+  <div class="hero-video" aria-hidden="true">
+    <video id="previa" poster="../video/hero.jpg" width="1560" height="1300" autoplay muted loop playsinline preload="auto" disablepictureinpicture>
+      <source src="../video/hero-celular.mp4" type="video/mp4" media="(max-width: 720px), (max-height: 520px)">
+      <source src="../video/hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="hero-legenda"><span class="tag">[BeMiB 视口]</span> <span id="previa-legenda">从 Archicad 读取的几何模型</span> <button class="pausa" id="previa-pausa" type="button" aria-label="暂停预览">[暂停]</button></p>
+</section>
+
+<section class="demo wrap" id="demonstracao">
+  <div class="bloco" id="pitch">
+  <p class="tag">[产品短片]</p>
+  <h2>2 分钟了解 BeMiB。</h2>
+  <figure class="pitch">
+    <div class="pitch-quadro">
+      <video id="pitch-video" src="../video/pitch-zh.mp4?v=R08" poster="../video/pitch-zh.jpg?v=R08" width="1920" height="1080" playsinline controls preload="metadata">
+        <track kind="captions" srclang="zh-CN" label="中文" src="../video/pitch-zh.vtt?v=R08">
+      </video>
+      <button class="btn assistir" id="pitch-assistir" type="button" hidden>观看，2 分钟</button>
+    </div>
+    <figcaption>问题、工具与完整流程：读取、模拟、决策。含旁白，配音：OmniVoice。 <button class="pausa" id="pitch-legenda" type="button" aria-pressed="false" hidden>[打开字幕]</button></figcaption>
+  </figure>
+  </div>
+
+  <div class="bloco" id="como">
+  <p class="tag">[功能演示]</p>
+  <h2>在 Archicad 中分步演示。</h2>
+  <figure>
+    <video id="filme" src="../video/ler.mp4" poster="../video/ler.jpg" width="1760" height="838" muted playsinline controls preload="metadata" aria-describedby="filme-legenda"></video>
+    <figcaption id="filme-legenda" aria-live="polite">读取 Muji Hut 模型，并显示一面墙的 GUID。2 倍速播放，界面为葡萄牙语。</figcaption>
+  </figure>
+  <div class="tempos" role="group" aria-label="演示步骤">
+    <button class="tempo" type="button" aria-pressed="true" data-clipe="ler" data-legenda="读取 Muji Hut 模型，并显示一面墙的 GUID。2 倍速播放，界面为葡萄牙语。">
+      <span class="barra"><i></i></span> <span class="tag">[Archicad]</span> <strong>读取</strong> <span>热区、各个面、门窗洞口、材料以及每个构件的 GUID，直接取自 BIM 模型。</span>
+    </button>
+    <button class="tempo" type="button" aria-pressed="false" data-clipe="simular" data-legenda="模拟基准方案：电耗强度 EUI 为 148.19 kWh/(m²·a)，B6 为 6.83 kgCO₂/(m²·a)。2 倍速播放，实际模拟用时 18 秒，界面为葡萄牙语。">
+      <span class="barra"><i></i></span> <span class="tag">[Honeybee · EnergyPlus]</span> <strong>模拟</strong> <span>全年能耗，采用里约热内卢的气象文件和项目自身的材料。</span>
+    </button>
+    <button class="tempo" type="button" aria-pressed="false" data-clipe="testar" data-legenda="仅在 BEM 中把门 P01 的宽度从 2.49 m 改为 1.80 m；电耗强度 EUI 从 151.33 变为 150.76 kWh/(m²·a)。3 倍速播放，实际模拟用时 18 秒，界面为葡萄牙语。">
+      <span class="barra"><i></i></span> <span class="tag">[BEM 情景]</span> <strong>测试</strong> <span>改动在进入 BIM 之前，先经过模拟和对比。Archicad 模型保持不变。</span>
+    </button>
+    <button class="tempo" type="button" aria-pressed="false" data-clipe="devolver" data-legenda="变更单确认后，Archicad 中的门随之修改，重新读取的结果同样是 150.76 kWh/(m²·a)。3 倍速播放，界面为葡萄牙语。">
+      <span class="barra"><i></i></span> <span class="tag">[BCF 变更单]</span> <strong>回写</strong> <span>情景转为一份变更单，由模型作者在 Archicad 中接受或拒绝。</span>
+    </button>
+  </div>
+  </div>
+</section>
+
+<section class="porque wrap" id="porque">
+  <div class="abre">
+    <p class="tag">[为什么]</p>
+    <h2>两个模型讲的是同一栋建筑，却各说各话。</h2>
+    <p>建筑信息模型（BIM）描述每个构件的几何形状、材料与身份标识。建筑能耗模型（BEM）模拟建筑的热工性能与能耗。两者之间隔着一道“翻译”的障碍。</p>
+  </div>
+  <div class="problema">
+    <div class="antes">
+      <p class="tag">[常规流程]</p>
+      <ul>
+        <li>导出时丢失信息</li>
+        <li>结果很少能回到设计模型</li>
+        <li>能耗评估留到最后才做</li>
+      </ul>
+    </div>
+    <div class="depois">
+      <p class="tag">[使用 BeMiB]</p>
+      <ul>
+        <li>逐个构件直接读取模型，并带有 GUID</li>
+        <li>每项结果都对应到产生它的构件</li>
+        <li>通过 BCF 回到设计，无需离开 Archicad</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="big">28%<small>的全球能源消耗来自建筑建造业</small></div>
+    <div class="big">37%<small>的全球 CO₂ 排放来自建筑建造业</small></div>
+    <p class="fonte">来源： <a href="https://doi.org/10.59117/20.500.11822/49531" target="_blank" rel="noopener">UNEP（2026，第 36、45 页）</a>，Global Status Report for Buildings and Construction 2025–2026。能源为 2024 年数据。</p>
+  </div>
+</section>
+
+<section class="clima wrap" id="clima">
+  <div class="abre">
+    <p class="tag">[气候]</p>
+    <h2>全球冷热需求：从采暖转向制冷。</h2>
+    <p>从 1960–1964 年到 2019–2023 年，213 个国家和地区中有 116 个在地图上改变了等级，全部朝制冷方向变化。其中四个由采暖为主转为制冷为主：卢旺达、摩洛哥、秘鲁和伊朗。没有一个朝相反方向变化。</p>
+  </div>
+  <div class="mapas" id="mapas">
+    <div class="mapas-barra">
+      <p class="pais"><label class="tag" for="pais">[国家/地区]</label> <select id="pais"></select></p>
+      <div class="zoom" role="group" aria-label="缩放地图">
+        <button type="button" data-zoom="0.5" aria-label="缩小">−</button>
+        <button type="button" data-zoom="2" aria-label="放大">+</button>
+        <button type="button" data-zoom="0">[全图]</button>
+      </div>
+      <p class="leitura" id="pais-leitura" aria-live="polite"></p>
+    </div>
+    <figure class="mapa">
+      <figcaption><span class="tag">[1960–2023]</span> 64 年序列的平均差值：CDD 减 HDD，单位为度日/年。</figcaption>
+      <div class="mapa-quadro" data-mapa="saldo" role="img" aria-label="世界地图，显示 1960 至 2023 年空调度日数与采暖度日数的平均差值：高纬度地区以采暖为主，热带地区以制冷为主。"></div>
+      <div class="escala"><div class="escala-cor"><i style="background:#0d0d2b"></i><i style="background:#3d2a63"></i><i style="background:#6b5fa8"></i><i style="background:#b9a9d6"></i><i style="background:#ffe0a8"></i><i style="background:#ffb366"></i><i style="background:#ff7a2e"></i><i style="background:#cc3300"></i></div><div class="escala-n"><span class="larga" style="left:12.5%">−7,590</span><span style="left:25%">−5,720</span><span class="larga" style="left:37.5%">−4,140</span><span style="left:50%">0</span><span class="larga" style="left:62.5%">+3,210</span><span style="left:75%">+4,530</span><span class="larga" style="left:87.5%">+5,290</span></div><p><span>← 以采暖为主</span><span>以制冷为主 →</span></p></div>
+    </figure>
+    <figure class="mapa">
+      <figcaption><span class="tag">[对比]</span> 比值 (CDD − HDD) / (CDD + HDD) 从 1960–1964 年到 2019–2023 年的变化。</figcaption>
+      <div class="mapa-quadro" data-mapa="variacao" role="img" aria-label="世界地图，显示从 1960–1964 年到 2019–2023 年主导类型的变化：没有国家朝采暖方向变化。卢旺达、摩洛哥、秘鲁和伊朗的主导类型发生反转。"></div>
+      <div class="escala"><div class="escala-cor" style="background:linear-gradient(to right,#0d0d2b,#2d1b4e 10%,#4a3f83 20%,#6b5fa8 30%,#9b8bc4 40%,#d9c9e8 45%,#f5f5f5 50%,#ffe4b5 55%,#ffc99a 60%,#ffb366 70%,#ff8c42 80%,#ff6b1a 90%,#cc3300)"></div><div class="escala-n"><span style="left:0%">−0.20</span><span class="larga" style="left:18.1%">−0.10</span><span class="larga" style="left:29.7%">−0.05</span><span style="left:50%">0</span><span class="larga" style="left:70.3%">+0.05</span><span class="larga" style="left:81.9%">+0.10</span><span style="left:100%">+0.20</span></div><p><span>← 朝采暖方向变化</span><span>朝制冷方向变化 →</span></p></div>
+    </figure>
+    <noscript><p class="nota">地图需要启用 JavaScript。</p></noscript>
+  </div>
+  <div class="mapas-notas">
+    <div>
+      <p class="tag">[CDD 与 HDD]</p>
+      <p><strong>CDD</strong>（空调度日数）：全年中，日平均气温高于 18 ℃ 的度数之和。<strong>HDD</strong>（采暖度日数）：同理，针对低于 18 ℃ 的日子。日平均气温 24 ℃ 的一天计 6 CDD；10 ℃ 的一天计 8 HDD。</p>
+    </div>
+    <div>
+      <p class="tag">[黑色轮廓]</p>
+      <p>主导类型发生反转的四个国家，以及序列首尾两个时段的比值：卢旺达（−0.03 → +0.80）、摩洛哥（−0.14 → +0.19）、秘鲁（−0.03 → +0.12）和伊朗（−0.16 → +0.10）。</p>
+    </div>
+    <div>
+      <p class="tag">[读图方法]</p>
+      <p>将鼠标移到某个国家上，或轻触它，即可查看数值。缩放可用 + 和 −、双指捏合，或按住 Ctrl 滚动；拖动可移动地图。两幅地图同步移动。上图分为八个等级：以平衡点为界，两侧各按四分位数划分。</p>
+    </div>
+  </div>
+  <p class="fonte">来源：作者绘制（2026），数据来自世界银行气候变化知识门户（Climate Change Knowledge Portal，EN.CLC.CDDY.XD、EN.CLC.HDDY.XD）。国家轮廓：Natural Earth。</p>
+</section>
+
+<section class="evolucao wrap" id="evolucao">
+  <div class="abre">
+    <p class="tag">[预期方法]</p>
+    <h2>能耗模型与设计同步演进。</h2>
+    <p>设计师接受的改动会回到对应的原始构件；从体量研究到建成建筑，BEM 在每个阶段都随 BIM 一起细化。</p>
+  </div>
+  <div class="lods">
+    <p class="eixo bim"><strong>BIM</strong> <span class="tag">[设计模型]</span></p>
+    <p class="eixo bem"><strong>BEM</strong> <span class="tag">[能耗模型]</span></p>
+    <div class="lod" role="group" aria-labelledby="lod100" style="--c:2">
+      <h3 id="lod100">LOD 100</h3>
+      <img class="bim" src="../img/lod/bim-100.svg" alt="BIM 中的房屋，LOD 100" width="224" height="168" loading="lazy">
+      <p class="bim-t">体量</p>
+      <img class="setas" src="../img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="../img/lod/bem-100.svg" alt="BEM 中的同一栋房屋，LOD 100" width="224" height="206" loading="lazy">
+      <p class="bem-t">单一热区：面积与体积</p>
+    </div>
+    <div class="lod" role="group" aria-labelledby="lod200" style="--c:3">
+      <h3 id="lod200">LOD 200</h3>
+      <img class="bim" src="../img/lod/bim-200.svg" alt="BIM 中的房屋，LOD 200" width="224" height="168" loading="lazy">
+      <p class="bim-t">近似的形体与屋顶</p>
+      <img class="setas" src="../img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="../img/lod/bem-200.svg" alt="BEM 中的同一栋房屋，LOD 200" width="224" height="206" loading="lazy">
+      <p class="bem-t">通用围护结构，洞口按立面百分比计</p>
+    </div>
+    <div class="lod" role="group" aria-labelledby="lod300" style="--c:4">
+      <h3 id="lod300">LOD 300</h3>
+      <img class="bim" src="../img/lod/bim-300.svg" alt="BIM 中的房屋，LOD 300" width="224" height="168" loading="lazy">
+      <p class="bim-t">几何与洞口已确定</p>
+      <img class="setas" src="../img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="../img/lod/bem-300.svg" alt="BEM 中的同一栋房屋，LOD 300" width="224" height="206" loading="lazy">
+      <p class="bem-t">按房间分热区，含洞口与构造</p>
+    </div>
+    <div class="lod" role="group" aria-labelledby="lod400" style="--c:5">
+      <h3 id="lod400">LOD 400</h3>
+      <img class="bim" src="../img/lod/bim-400.svg" alt="BIM 中的房屋，LOD 400" width="224" height="168" loading="lazy">
+      <p class="bim-t">施工图深化</p>
+      <img class="setas" src="../img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="../img/lod/bem-400.svg" alt="BEM 中的同一栋房屋，LOD 400" width="224" height="206" loading="lazy">
+      <p class="bem-t">遮阳、周边环境与墙体构造层</p>
+    </div>
+    <div class="lod" role="group" aria-labelledby="lod500" style="--c:6">
+      <h3 id="lod500">LOD 500</h3>
+      <img class="bim" src="../img/lod/bim-500.svg" alt="BIM 中的房屋，LOD 500" width="224" height="168" loading="lazy">
+      <p class="bim-t">竣工状态</p>
+      <img class="setas" src="../img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="../img/lod/bem-500.svg" alt="BEM 中的同一栋房屋，LOD 500" width="224" height="206" loading="lazy">
+      <p class="bem-t">按实测能耗校准</p>
+    </div>
+  </div>
+  <p class="nota">LOD：模型细度（level of development）。1.0 版的 BeMiB 不按实测能耗校准模型。</p>
+</section>
+
+<section class="caso" id="resultados">
+  <div class="wrap abre">
+    <p class="tag">[案例研究]</p>
+    <h2>里约热内卢的 Muji Hut：三个方案，最终数据。</h2>
+    <div class="cols">
+      <p>在 Archicad 中建模的一座 Muji Hut，含一个 11.22 m² 的热区，采用里约加利昂机场的气象文件模拟。三个方案从 BIM 进入 BEM：基准方案；N1 方案，更换墙体用砖（λ 由 0.121 变为 0.439 W/(m·K)，依据巴西公共建筑能效标识规范 INI-C）；N1 + G2 方案，在此基础上把门 P01 的宽度从 2.49 m 减为 1.80 m，高度仍为 2.10 m。</p>
+      <p class="dim">三次最终模拟由 BeMiB 于 2026 年 12 月 7 日完成，计入周边遮挡，数据与图册一致。</p>
+    </div>
+  </div>
+  <div class="wrap dados">
+    <figure class="volume">
+      <img src="../img/muji-hut-3d.png" alt="Muji Hut 热区的透视图，带尺寸标注" loading="lazy" width="1340" height="1030">
+      <figcaption><span class="tag">[热区]</span> BeMiB 读取到的热区形体及其尺寸。单位为米，图中以逗号作小数点。</figcaption>
+    </figure>
+    <div class="tabela">
+      <table>
+        <thead><tr><th>方案</th><th>冷热需求<span>kWh/<wbr>(m²·a)</span></th><th>电耗强度 EUI<span>kWh/<wbr>(m²·a)</span></th><th>B6<span>kgCO₂/<wbr>(m²·a)</span></th></tr></thead>
+        <tbody>
+          <tr><th>基准方案</th><td>394.91</td><td>148.19</td><td>6.83</td></tr>
+          <tr><th>N1，烧结砖</th><td>405.89<span>+2.78%</span></td><td>151.33<span>+2.12%</span></td><td>6.98</td></tr>
+          <tr><th>N1 + G2，门宽 1.80 m</th><td>403.88<span>+2.27%</span></td><td>150.76<span>+1.74%</span></td><td>6.95</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="wrap telas">
+    <figure>
+      <img src="../img/eui-b6-zh.png" alt="柱状图：三个方案的电耗强度 EUI 与 B6" loading="lazy" width="1838" height="740">
+      <figcaption><span class="tag">[图表]</span> 各方案的电耗强度 EUI 与 B6。</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/consumo-uso-final-zh.png" alt="堆叠条形图：三个方案的分项能耗" loading="lazy" width="1838" height="640">
+      <figcaption><span class="tag">[图表]</span> 分项能耗。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="luz wrap" id="luz">
+  <div class="abre">
+    <p class="tag">[自然采光]</p>
+    <h2>同一扇门，也改变了室内的光线。</h2>
+    <p>在同一个面板里，BeMiB 对室内 165 个测点进行全年自然采光模拟。门变小后，门两侧角落里照度低于 300 lx 的区域扩大了。</p>
+  </div>
+  <div class="plantas">
+    <figure>
+      <img src="../img/luz-antes-zh.png" alt="房间平面图，显示基准方案的照度中位数：两个网格低于 300 lx，位于左下角" loading="lazy" width="930" height="530">
+      <figcaption><span class="tag">[基准方案]</span> 门宽 2.49 m。</figcaption>
+      <div class="big">98.8%<small>基准方案的 sDA</small></div>
+    </figure>
+    <figure>
+      <img src="../img/luz-depois-zh.png" alt="房间平面图，显示 N1 + G2 方案的照度中位数：六个网格低于 300 lx，其中五个在左下角，一个在右下角" loading="lazy" width="930" height="530">
+      <figcaption><span class="tag">[N1 + G2]</span> 门宽 1.80 m。</figcaption>
+      <div class="big">96.4%<small>门变小后的 sDA</small></div>
+    </figure>
+  </div>
+  <p class="nota">图中为 8 时至 18 时、距地面 0.75 m 处自然光照度的中位数。sDA（空间日光自治度，spatial daylight autonomy）：至少 50% 的时间内照度不低于 300 lx 的测点所占比例。UDI（有效自然采光照度，useful daylight illuminance，100 至 3000 lx）在这两个方案中均为 89.6%。模拟日期为 2026 年 12 月 15 日；每次模拟的 sDA 略有差异。</p>
+</section>
+
+<section class="prova wrap" id="verificacao">
+  <div class="abre">
+    <p class="tag">[验证]</p>
+    <h2>每个数字都经过复核。</h2>
+  </div>
+  <div class="cols">
+    <div>
+      <div class="big">0.06%<small>手工计算与 BeMiB 之间的最大差异</small></div>
+      <p>基准方案的面积、体积和分项能耗均经手工逐面核算，并与 BeMiB 的读取结果对照。</p>
+    </div>
+    <div>
+      <div class="big">9 × 3<small>九项指标、三个方案，差异均低于 0.1%</small></div>
+      <p>一次独立核查在 BeMiB 之外用 Grasshopper 重建了模型，比较了三个方案的九项指标：差异在 −0.008% 至 +0.062% 之间，未超出 1% 的容差。</p>
+    </div>
+  </div>
+</section>
+
+<section class="metodo wrap" id="metodo">
+  <div class="abre">
+    <p class="tag">[方法]</p>
+    <h2>智能体工程，人工审核。</h2>
+  </div>
+  <div class="cols">
+    <p>该工具以智能体工程（agentic engineering）的方式构建：先写规格说明再写代码，精选上下文，拆分小任务，进行测试和版本管理，并在每个里程碑由人工审核。在这一方法中，代码编写属于 AI 辅助编程，并已如实声明。</p>
+    <p class="dim">整个过程都记录在日志中：AI 提出了什么，作者决定了什么，以及途中发现并纠正的 AI 错误，这些错误被视为方法论证据。设计决策、接受与拒绝，均出自作者本人。</p>
+  </div>
+</section>
+
+<section class="dossie wrap" id="dossie">
+  <div class="abre">
+    <p class="tag">[图册 · 葡萄牙语]</p>
+    <h2>翻阅图册。</h2>
+  </div>
+  <div class="livro" id="livro" data-paginas="49" tabindex="0" role="group" aria-label="以对开页呈现的图册，葡萄牙语。可用键盘方向键翻页。">
+    <div class="livro-barra">
+      <button type="button" data-passo="-1">[上一页]</button>
+      <button type="button" data-passo="1">[下一页]</button>
+      <p class="livro-conta" aria-live="polite">封面</p>
+      <button type="button" id="livro-cheia" hidden>[全屏]</button>
+      <a href="../arquivos/BeMiB_dossie-grafico_R05-site.pdf" target="_blank" rel="noopener">[打开 PDF]</a>
+    </div>
+    <div class="folhas" data-capa>
+      <img class="folha" alt="" width="1300" height="1839" hidden>
+      <img class="folha" src="../dossie/p01.webp" alt="图册封面（葡萄牙语）：建筑设计中的智能体工程" width="1300" height="1839" loading="lazy">
+    </div>
+    <div class="livro-capitulos" role="group" aria-label="跳转到">
+      <button type="button" data-pagina="6">摘要</button>
+      <button type="button" data-pagina="10">目录</button>
+      <button type="button" data-pagina="14">引言</button>
+      <button type="button" data-pagina="16">理论背景</button>
+      <button type="button" data-pagina="24">方法</button>
+      <button type="button" data-pagina="36">工具</button>
+      <button type="button" data-pagina="40">结果</button>
+      <button type="button" data-pagina="46">结论</button>
+      <button type="button" data-pagina="48">参考文献</button>
+    </div>
+  </div>
+</section>
+
+<section class="autoria wrap" id="autoria">
+  <div class="abre">
+    <p class="tag">[作者] <span class="t">里约热内卢 · 2026</span></p>
+    <h2>Bruno Heringer 的项目。</h2>
+    <p class="sub">BeMiB 是一项毕业设计的一部分，由 Lucas Rosse Caldas 教授指导。</p>
+  </div>
+</section>
+
+<section class="baixar wrap" id="baixar">
+  <div class="abre">
+    <p class="tag">[下载与阅读]</p>
+    <h2>安装、阅读、观看、验证。</h2>
+  </div>
+  <ul class="materiais">
+    <li><h3>BeMiB 插件</h3><p>插件安装程序，适用于 Archicad 29，需使用搭载 Apple 芯片的 Mac（macOS），并调用本机已安装的 Ladybug Tools。尚未发布。</p><a class="acesso" href="waitlist/">加入等候名单</a></li>
+    <li><h3>代码仓库</h3><p>代码、规格说明和版本日志，v1.0。</p><span class="placeholder">暂未开放</span></li>
+    <li><h3>图册</h3><p>本项目的精简版，A4 杂志版式，葡萄牙语。PDF 以对开页方式打开。</p><a class="acesso" href="../arquivos/BeMiB_dossie-grafico_R05-site.pdf" target="_blank" rel="noopener">阅读 PDF（7 MB）</a></li>
+    <li><h3>完整视频</h3><p>在 Archicad 中录制的完整流程。</p><span class="placeholder">即将推出</span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="copyright">
+  <p>© 2026 Bruno Heringer – Haringer Arquitetura。保留所有权利。</p>
+  <p>本内容受版权保护。未经作者明确许可，禁止复制、改编或使用本材料，包括用于文本与数据挖掘或人工智能训练。</p>
+  <p class="folio">2026.2 · R18</p>
+</footer>
+<script src="../mapas.js?v=R18"></script>
+<script src="../mapas-nomes-zh.js?v=R18"></script>
+<script src="../trailer.js?v=R18"></script>
+<script src="../script.js?v=R18"></script>
+</body>
+</html>

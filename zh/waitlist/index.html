@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>等候名单 · BeMiB</title>
+<meta name="description" content="加入 BeMiB 等候名单。BeMiB 是在 Archicad 29 中连接 BIM 与 BEM 的插件。">
+<meta name="author" content="Bruno Heringer">
+<meta name="copyright" content="© 2026 Bruno Heringer – Haringer Arquitetura">
+<meta name="robots" content="noindex, noai, noimageai">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="BeMiB 等候名单">
+<meta property="og:description" content="在 Archicad 29 中连接 BIM 与 BEM 的插件。观看短片，加入名单。">
+<meta property="og:url" content="https://obrunoheringer1.github.io/bemib-site/zh/waitlist/">
+<meta property="og:image" content="https://obrunoheringer1.github.io/bemib-site/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="tdm-reservation" content="1">
+<link rel="alternate" hreflang="pt-BR" href="https://obrunoheringer1.github.io/bemib-site/lista/">
+<link rel="alternate" hreflang="en" href="https://obrunoheringer1.github.io/bemib-site/en/waitlist/">
+<link rel="alternate" hreflang="zh-CN" href="https://obrunoheringer1.github.io/bemib-site/zh/waitlist/">
+<link rel="alternate" hreflang="x-default" href="https://obrunoheringer1.github.io/bemib-site/lista/">
+<link rel="icon" href="../../img/icone.svg">
+<link rel="stylesheet" href="../../style.css?v=R18">
+<link rel="stylesheet" href="../../lista/lista.css?v=R18">
+</head>
+<body class="pagina-lista">
+<!--
+Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer Arquitetura.
+É proibido reproduzir, adaptar ou usar este material, inclusive para mineração de texto e dados ou treinamento de inteligência artificial, sem autorização expressa do autor.
+-->
+
+<header class="top wrap">
+  <a class="marca" href="../" aria-label="BeMiB，网站首页"><img src="../../img/logo.svg" alt="BeMiB, by Bruno Heringer" width="564" height="188"></a>
+  <p class="idiomas" role="group" aria-label="语言"><a href="../../lista/" lang="pt-BR" hreflang="pt-BR">PT</a> <a href="../../en/waitlist/" lang="en" hreflang="en">EN</a> <a href="./" lang="zh-CN" hreflang="zh-CN" aria-current="true">中文</a></p>
+  <a class="btn btn--ghost" href="../">返回网站</a>
+</header>
+
+<main class="lista wrap">
+
+<div class="lista-video">
+  <p class="tag">[等候名单]</p>
+  <h1>加入 BeMiB 等候名单。</h1>
+  <p class="chamada">插件尚未发布。留下您的信息，发布时您会收到通知。</p>
+  <figure class="pitch">
+    <div class="pitch-quadro">
+      <video id="pitch-video" src="../../video/pitch-zh.mp4?v=R08" poster="../../video/pitch-zh.jpg?v=R08" width="1920" height="1080" playsinline controls preload="metadata">
+        <track kind="captions" srclang="zh-CN" label="中文" src="../../video/pitch-zh.vtt?v=R08">
+      </video>
+      <button class="btn assistir" id="pitch-assistir" type="button" hidden>观看，2 分钟</button>
+    </div>
+    <figcaption>问题、工具与完整流程：读取、模拟、决策。含旁白，配音：OmniVoice。 <button class="pausa" id="pitch-legenda" type="button" aria-pressed="false" hidden>[打开字幕]</button></figcaption>
+  </figure>
+</div>
+
+<div class="cadastro">
+  <form id="cadastro" method="post" novalidate>
+    <h2>您的信息</h2>
+    <div class="campo"><label for="nome">姓名</label><input id="nome" name="nome" type="text" maxlength="120" autocomplete="name" required></div>
+    <div class="campo"><label for="email">邮箱</label><input id="email" name="email" type="email" maxlength="160" autocomplete="email" inputmode="email" required></div>
+    <div class="campo"><label for="atuacao">您的领域</label>
+      <select id="atuacao" name="atuacao" required><option value="">请选择</option><option value="Arquitetura">建筑设计</option><option value="Engenharia">工程</option><option value="Estudante">学生</option><option value="Ensino ou pesquisa">教学或科研</option><option value="Escritório ou construtora">设计事务所或施工企业</option><option value="Outra">其他</option></select></div>
+    <div class="par">
+      <div class="campo"><label for="instituicao">单位<span>（选填）</span></label><input id="instituicao" name="instituicao" type="text" maxlength="120" autocomplete="organization"></div>
+      <div class="campo"><label for="cidade">城市<span>（选填）</span></label><input id="cidade" name="cidade" type="text" maxlength="80" autocomplete="address-level2"></div>
+    </div>
+    <div class="campo"><label for="computador">电脑</label>
+      <select id="computador" name="computador" required><option value="">请选择</option><option value="Mac com Apple Silicon (M1 ou mais novo)">搭载 Apple 芯片的 Mac（M1 或更新）</option><option value="Mac com Intel">搭载 Intel 处理器的 Mac</option><option value="Windows">Windows</option></select>
+      <p class="nota-campo" id="nota-computador" hidden>目前 BeMiB 只能在搭载 Apple 芯片的 Mac 上运行，但您仍可加入名单。</p></div>
+    <div class="campo"><label for="archicad">Archicad 版本</label>
+      <select id="archicad" name="archicad" required><option value="">请选择</option><option value="Archicad 29">Archicad 29</option><option value="Archicad 28 ou anterior">Archicad 28 或更早版本</option><option value="Ainda não uso o Archicad">尚未使用 Archicad</option></select></div>
+    <div class="campo"><label for="uso">您打算如何使用 BeMiB？<span>（选填）</span></label><textarea id="uso" name="uso" rows="2" maxlength="500"></textarea></div>
+    <div class="nao-preencher" aria-hidden="true"><label>请勿填写 <input name="site" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <div class="campo autorizo"><input id="autorizo" name="autorizo" type="checkbox" required><label for="autorizo">我授权 Bruno Heringer 保存这些信息，用于向我发送 BeMiB 的相关通知，并邀请我参与测试。</label></div>
+    <button class="btn" type="submit" disabled>加入名单</button>
+    <p class="aviso" id="aviso" role="alert"></p>
+    <noscript><p class="aviso">报名需要启用 JavaScript。</p></noscript>
+  </form>
+
+  <div id="pronto" role="status" tabindex="-1" hidden>
+    <p class="tag">[已完成]</p>
+    <h2 id="pronto-titulo">您已加入名单。</h2>
+    <p id="pronto-texto"></p>
+    <p><a class="acesso" href="../">返回网站</a></p>
+  </div>
+
+  <details class="privacidade">
+    <summary>您的个人信息如何保存</summary>
+    <p>您的个人信息由 BeMiB 的作者 Bruno Heringer 保存在 Google Drive 的一份私有电子表格中。Google 的服务器可能位于巴西境外，也可能不在您所在的国家或地区。</p>
+    <p>这些信息只用于在 BeMiB 发布时通知您，以及邀请您参与测试，不会出售，也不会转交他人。</p>
+    <p>这些信息保存至您退出名单，或 BeMiB 发布满 12 个月为止。</p>
+  </details>
+  <details class="privacidade" id="sair">
+    <summary>我想退出名单</summary>
+    <form id="saida" method="post" novalidate>
+      <div class="campo"><label for="saida-email">报名时填写的邮箱</label><input id="saida-email" name="email" type="email" maxlength="160" autocomplete="email" inputmode="email" required></div>
+      <button class="btn btn--claro" type="submit" disabled>删除我的个人信息</button>
+      <p class="aviso" id="saida-aviso" role="alert"></p>
+    </form>
+  </details>
+</div>
+
+</main>
+
+<footer class="copyright">
+  <p class="credito">BeMiB 是一项毕业设计的一部分，由 Lucas Rosse Caldas 教授指导。</p>
+  <p>© 2026 Bruno Heringer – Haringer Arquitetura。保留所有权利。</p>
+  <p>本内容受版权保护。未经作者明确许可，禁止复制、改编或使用本材料，包括用于文本与数据挖掘或人工智能训练。</p>
+</footer>
+
+<script src="../../trailer.js?v=R18"></script>
+<script src="../../lista/lista.js?v=R18"></script>
+</body>
+</html>

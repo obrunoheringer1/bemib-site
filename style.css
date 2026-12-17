@@ -1,5 +1,5 @@
 /* ================================================
-   Site BeMiB · TFG 02 · direção A (produto)
+   Site do BeMiB · direção A (produto)
    Identidade BH v2: preto e cinza; cor só da rampa de repertório.
    Sem fios, sem numeração de título, sem itálico.
    © 2026 Bruno Heringer – Haringer Arquitetura
@@ -73,13 +73,20 @@ header.top {
   display: flex; justify-content: space-between; align-items: center; gap: 24px;
   padding-top: 24px; padding-bottom: 24px;
 }
-.marca img { width: 132px; }
-nav.links { display: flex; gap: clamp(16px, 1.9vw, 28px); font-size: 0.9rem; white-space: nowrap; }
+.marca img { width: 156px; }
+.menu { display: flex; align-items: center; gap: 6px clamp(20px, 2.6vw, 40px); font-size: 0.9rem; white-space: nowrap; }
+nav.links { display: flex; gap: clamp(16px, 1.9vw, 28px); }
+/* Idiomas: o da página em preto, os outros em cinza. */
+.idiomas { display: flex; gap: 12px; max-width: none; white-space: nowrap; }
+.idiomas a { font-size: 0.8rem; text-decoration: none; color: var(--secondary); padding: 6px 0; }
+.idiomas a[aria-current] { font-weight: 600; color: var(--ink); }
+.idiomas a:hover { color: var(--c3); }
 header.top .btn { white-space: nowrap; }
+.topo-acoes { display: flex; gap: 10px; }
 nav.links a { text-decoration: none; color: var(--secondary); }
 nav.links a:hover { color: var(--ink); }
 
-/* Primeira tela: a viewport do BeMiB em vídeo ao fundo, como no site do TFG01.
+/* Primeira tela: a viewport do BeMiB em vídeo ao fundo.
    O degradê branco protege o texto; o cinza é o fundo da própria viewport. */
 .hero {
   --viewport: #F2F2F2;
@@ -89,7 +96,7 @@ nav.links a:hover { color: var(--ink); }
   padding-top: 112px; padding-bottom: 88px;
 }
 .hero-texto { width: 100%; }
-/* BIM e BEM com as setas do fluxo, como na primeira tela do site do TFG 02 de setembro.
+/* BIM e BEM com as setas do fluxo.
    A seta preta sobe do BEM para o BIM; a roxa desce do BIM para o BEM. O desenho é traçado: não depende de fonte instalada. */
 .fluxo { margin-top: 24px; }
 .fluxo svg { display: block; height: clamp(180px, min(20.4vw, 32.5svh), 360px); width: auto; }
@@ -211,7 +218,7 @@ figcaption .tag { margin-right: 6px; }
 }
 .kpis .big { color: var(--c1); }
 
-/* Clima: os dois mapas de graus-dia. As cores são as das figuras 3 e 4 do TFG. */
+/* Clima: os dois mapas de graus-dia. Oito classes, em quartis de cada lado do equilíbrio. */
 .clima { padding-bottom: var(--bloco); }
 .clima h2 { max-width: 24ch; }
 .mapas { margin-top: 48px; }
@@ -348,10 +355,7 @@ tbody tr:nth-child(even) { background: var(--tint); }
 }
 .autoria .tag { color: var(--paper); }
 .autoria .tag .t, .autoria .sub { color: var(--folio); }
-.autoria .sub { max-width: 44ch; }
-.creditos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px var(--gutter); }
-.creditos .tag { color: var(--folio); margin-bottom: 6px; }
-.creditos p:not(.tag) { font-size: 0.95rem; }
+.autoria .sub { max-width: 44ch; text-wrap: balance; }
 
 /* Baixar e ler */
 .baixar { padding-top: var(--bloco); padding-bottom: var(--bloco); }
@@ -383,12 +387,16 @@ tbody tr:nth-child(even) { background: var(--tint); }
   .fluxo svg { height: clamp(180px, min(27vw, 28svh), 260px); }
   .frase { max-width: 22ch; }  /* em duas linhas, para não passar por cima do modelo */
 }
-@media (max-width: 1080px) {
-  /* O menu passa para a segunda linha. */
+@media (max-width: 1280px) {
+  /* O menu passa para a segunda linha, com os idiomas no fim. */
   header.top { flex-wrap: wrap; row-gap: 12px; }
-  nav.links { order: 3; width: 100%; gap: 0 20px; margin: -6px 0; flex-wrap: wrap; }
+  .menu { order: 3; width: 100%; gap: 0 20px; margin: -6px 0; flex-wrap: wrap; }
+  nav.links { display: contents; }
   nav.links a { padding: 6px 0; }  /* área de toque maior, mesmo desenho */
+  .menu .idiomas { margin-left: auto; }
   .hero { padding-top: 150px; }
+}
+@media (max-width: 1080px) {
   .tempos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
 }
 @media (max-width: 860px) {
@@ -409,6 +417,7 @@ tbody tr:nth-child(even) { background: var(--tint); }
   .problema > div { padding: 28px 24px; }
   .telas { row-gap: 40px; }
 }
+@media (max-width: 400px) { .hero .tag { letter-spacing: 0.04em; } }  /* a etiqueta cabe numa linha */
 @media (max-width: 720px) {
   /* No celular, o vídeo vem inteiro abaixo do texto, em vez de ficar atrás dele. */
   .hero { display: block; min-height: 0; padding: 0 0 28px; }
@@ -441,6 +450,7 @@ tbody tr:nth-child(even) { background: var(--tint); }
   thead th span, tbody td span { font-size: 0.72rem; }
   thead th span { max-width: 5em; }  /* as três unidades quebram igual */
 }
+@media (max-width: 720px) and (max-height: 700px) { .fluxo svg { height: 128px; } }  /* aparelhos baixos: os botões sobem */
 @media (max-height: 520px) {
   /* Celular deitado: o pitch ocupa a altura da tela, o dossiê, a largura, e a barra dos mapas não tapa o mapa. */
   .pitch-quadro { width: min(100%, (100svh - 24px) * 16 / 9); }
@@ -448,10 +458,48 @@ tbody tr:nth-child(even) { background: var(--tint); }
   .mapas-barra { position: static; }
 }
 @media (max-width: 520px) {
-  .kpis, .creditos { grid-template-columns: 1fr; }
+  header.top { padding-top: 16px; padding-bottom: 10px; row-gap: 8px; }
+  .kpis { grid-template-columns: 1fr; }
   .tempos { column-gap: 20px; }
   .tempo strong { font-size: 1.25rem; }
   .tempo { font-size: 0.85rem; }
-  .marca img { width: 110px; }
+  .marca img { width: 116px; }
+  .topo-acoes { gap: 4px; }
+  .topo-acoes .btn { padding: 12px 14px; font-size: 0.9rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .folha { transition: none; } }
+@media (max-width: 360px) {
+  /* A marca e os dois botões cabem numa linha só. */
+  header.top { column-gap: 8px; }
+  .marca img { width: 92px; }
+  .topo-acoes { gap: 2px; }
+  .topo-acoes .btn { padding: 12px 10px; font-size: 0.85rem; }
+}
+
+/* Chinês: os ideogramas usam a fonte do sistema; o latino continua na Avenir Next e na Maison Neue.
+   Cada ideograma ocupa o dobro de um "ch", então as larguras passam a ser contadas em "em". */
+:root:lang(zh) {
+  --display: 'Maison Neue', 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --text: 'Avenir Next', 'Avenir', 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --line: 1.75;
+}
+:lang(zh) h2 { max-width: 15em; line-height: 1.2; letter-spacing: 0; }
+:lang(zh) .clima h2, :lang(zh) .evolucao h2 { max-width: 18em; }
+:lang(zh) p { max-width: 38em; }
+:lang(zh) .tag, :lang(zh) .big small, :lang(zh) .pausa, :lang(zh) thead th, :lang(zh) :is(.zoom, .livro-barra) :is(button, a) { font-size: 0.8rem; letter-spacing: 0.02em; }
+:lang(zh) .big small { max-width: 18em; }
+:lang(zh) .hero .lead { max-width: 23em; }
+:lang(zh) .frase { letter-spacing: 0; }
+:lang(zh) .lod p { max-width: 11em; }
+:lang(zh) .eixo .tag { font-size: 0.72rem; }
+:lang(zh) :is(.nota, .fonte, .copyright p) { max-width: 46em; }
+:lang(zh) .autoria .sub { max-width: 26em; }
+:lang(zh) :is(.mapas-barra, .escala, .hero-legenda) p, :lang(zh) p.hero-legenda, :lang(zh) .idiomas, :lang(zh) .eixo { max-width: none; }
+/* Títulos e rótulos quebram na pontuação, não no meio de uma palavra; nos parágrafos, a última linha não fica com um ideograma só.
+   No celular, o título segue a quebra comum: com a outra, o ponto final podia descer sozinho. */
+:lang(zh) h2 { font-size: clamp(1.6rem, 3.2vw, 2.8rem); }
+:lang(zh) .lod p { word-break: keep-all; overflow-wrap: anywhere; }
+@media (min-width: 721px) { :lang(zh) :is(h1, h2, h3, .frase) { word-break: keep-all; overflow-wrap: anywhere; } }
+:lang(zh) :is(p, figcaption) { text-wrap: pretty; }
+:lang(zh) .lod p { text-wrap: balance; }
+:lang(zh) .big small { text-transform: none; }

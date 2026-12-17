@@ -4,22 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BeMiB · O BEM dentro do Archicad, com ida e volta</title>
-<meta name="description" content="BeMiB: add-on para o Archicad 29 que liga BIM e BEM nos dois sentidos para avaliar a emissão de carbono operacional de edificações. Trabalho Final de Graduação, FAU-UFRJ, 2026.">
+<meta name="description" content="BeMiB: add-on para o Archicad 29 que liga BIM e BEM nos dois sentidos para avaliar a emissão de carbono operacional de edificações.">
 <meta name="author" content="Bruno Heringer">
 <meta name="copyright" content="© 2026 Bruno Heringer – Haringer Arquitetura">
 <meta name="robots" content="noindex, noai, noimageai">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="BeMiB · O BEM dentro do Archicad, com ida e volta">
-<meta property="og:description" content="Add-on para o Archicad 29 que liga BIM e BEM nos dois sentidos. Trabalho Final de Graduação, FAU-UFRJ, 2026.">
+<meta property="og:description" content="Add-on para o Archicad 29 que liga BIM e BEM nos dois sentidos.">
 <meta property="og:url" content="https://obrunoheringer1.github.io/bemib-site/">
 <meta property="og:image" content="https://obrunoheringer1.github.io/bemib-site/img/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="tdm-reservation" content="1">
+<link rel="alternate" hreflang="pt-BR" href="https://obrunoheringer1.github.io/bemib-site/">
+<link rel="alternate" hreflang="en" href="https://obrunoheringer1.github.io/bemib-site/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://obrunoheringer1.github.io/bemib-site/zh/">
+<link rel="alternate" hreflang="x-default" href="https://obrunoheringer1.github.io/bemib-site/">
 <link rel="icon" href="img/icone.svg">
-<link rel="stylesheet" href="style.css?v=R15">
+<link rel="stylesheet" href="style.css?v=R18">
 </head>
 <body>
 <!--
@@ -28,18 +32,24 @@ Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer A
 -->
 
 <header class="top wrap">
-  <a class="marca" href="#topo" aria-label="BeMiB, início"><img src="img/logo.svg" alt="BeMiB" width="620" height="220"></a>
-  <nav class="links" aria-label="Seções">
-    <a href="#como">Como funciona</a>
-    <a href="#porque">Por que</a>
-    <a href="#clima">Clima</a>
-    <a href="#resultados">Resultados</a>
-    <a href="#luz">Luz natural</a>
-    <a href="#metodo">Método</a>
-    <a href="#dossie">Dossiê</a>
-    <a href="#autoria">Autoria</a>
-  </nav>
-  <a class="btn" href="#baixar">Baixar e ler</a>
+  <a class="marca" href="#topo" aria-label="BeMiB, início"><img src="img/logo.svg" alt="BeMiB, by Bruno Heringer" width="564" height="188"></a>
+  <div class="menu">
+    <nav class="links" aria-label="Seções">
+      <a href="#como">Como funciona</a>
+      <a href="#porque">Por que</a>
+      <a href="#clima">Clima</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#luz">Luz natural</a>
+      <a href="#metodo">Método</a>
+      <a href="#dossie">Dossiê</a>
+      <a href="#autoria">Autoria</a>
+    </nav>
+    <p class="idiomas" role="group" aria-label="Idioma"><a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="true">PT</a> <a href="en/" lang="en" hreflang="en">EN</a> <a href="zh/" lang="zh-CN" hreflang="zh-CN">中文</a></p>
+  </div>
+  <div class="topo-acoes">
+    <a class="btn btn--ghost" href="#dossie">Ler</a>
+    <a class="btn" href="lista/">Lista de espera</a>
+  </div>
 </header>
 
 <main id="topo">
@@ -78,12 +88,12 @@ Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer A
   <h2>O BeMiB em 2 minutos.</h2>
   <figure class="pitch">
     <div class="pitch-quadro">
-      <video id="pitch-video" src="video/pitch.mp4" poster="video/pitch.jpg" width="1920" height="1080" playsinline controls preload="metadata">
-        <track kind="captions" srclang="pt-BR" label="Português" src="video/pitch.vtt">
+      <video id="pitch-video" src="video/pitch.mp4?v=R08" poster="video/pitch.jpg?v=R08" width="1920" height="1080" playsinline controls preload="metadata">
+        <track kind="captions" srclang="pt-BR" label="Português" src="video/pitch.vtt?v=R08">
       </video>
       <button class="btn assistir" id="pitch-assistir" type="button" hidden>Assistir, 2 min</button>
     </div>
-    <figcaption>O problema, a ferramenta e o ciclo completo: ler, simular e decidir. Com narração; as legendas ficam no menu do vídeo. Voz: OmniVoice.</figcaption>
+    <figcaption>O problema, a ferramenta e o ciclo completo: ler, simular e decidir. Com narração. Voz: OmniVoice. <button class="pausa" id="pitch-legenda" type="button" aria-pressed="false" hidden>[Ligar legenda]</button></figcaption>
   </figure>
   </div>
 
@@ -180,7 +190,7 @@ Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer A
       <div class="mapa-quadro" data-mapa="variacao" role="img" aria-label="Mapa-múndi da variação da dominância entre 1960–1964 e 2019–2023: nenhum país variou no sentido do aquecimento. Ruanda, Marrocos, Peru e Irã inverteram a dominância."></div>
       <div class="escala"><div class="escala-cor" style="background:linear-gradient(to right,#0d0d2b,#2d1b4e 10%,#4a3f83 20%,#6b5fa8 30%,#9b8bc4 40%,#d9c9e8 45%,#f5f5f5 50%,#ffe4b5 55%,#ffc99a 60%,#ffb366 70%,#ff8c42 80%,#ff6b1a 90%,#cc3300)"></div><div class="escala-n"><span style="left:0%">−0,20</span><span class="larga" style="left:18.1%">−0,10</span><span class="larga" style="left:29.7%">−0,05</span><span style="left:50%">0</span><span class="larga" style="left:70.3%">+0,05</span><span class="larga" style="left:81.9%">+0,10</span><span style="left:100%">+0,20</span></div><p><span>← para o aquecimento</span><span>para o resfriamento →</span></p></div>
     </figure>
-    <noscript><p class="nota">Os mapas precisam de JavaScript. As versões em imagem estão nas figuras 3 e 4 do texto completo do TFG.</p></noscript>
+    <noscript><p class="nota">Os mapas precisam de JavaScript.</p></noscript>
   </div>
   <div class="mapas-notas">
     <div>
@@ -196,7 +206,7 @@ Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer A
       <p>Passe o mouse ou toque em um país para ver os valores. Para aproximar, use + e −, o gesto de pinça ou Ctrl com a rolagem; arraste para mover. Os dois mapas andam juntos. Em cima, oito classes, em quartis de cada lado do equilíbrio.</p>
     </div>
   </div>
-  <p class="fonte">Fonte: elaborado pelo autor (2026), com dados do Banco Mundial, Climate Change Knowledge Portal (EN.CLC.CDDY.XD e EN.CLC.HDDY.XD). Valores por país no Apêndice J do TFG. Contorno dos países: Natural Earth.</p>
+  <p class="fonte">Fonte: elaborado pelo autor (2026), com dados do Banco Mundial, Climate Change Knowledge Portal (EN.CLC.CDDY.XD e EN.CLC.HDDY.XD). Contorno dos países: Natural Earth.</p>
 </section>
 
 <section class="evolucao wrap" id="evolucao">
@@ -307,7 +317,7 @@ Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer A
       <div class="big">96,4%<small>sDA com a porta menor</small></div>
     </figure>
   </div>
-  <p class="nota">Mapas: mediana da iluminância natural entre 8h e 18h, a 0,75 m do piso. sDA, autonomia espacial de luz natural: parcela dos pontos com ao menos 300 lux em 50% das horas. A UDI, iluminância útil de luz natural entre 100 e 3000 lux, ficou em 89,6% nos dois estados. Simulações de 15/12/2026; o sDA varia um pouco a cada simulação.</p>
+  <p class="nota">Mapas: mediana da iluminância natural entre 8h e 18h, a 0,75 m do piso. sDA, autonomia espacial de luz natural: parcela dos pontos com ao menos 300 lux em pelo menos 50% das horas. A UDI, iluminância útil de luz natural entre 100 e 3000 lux, ficou em 89,6% nos dois estados. Simulações de 15/12/2026; o sDA varia um pouco a cada simulação.</p>
 </section>
 
 <section class="prova wrap" id="verificacao">
@@ -349,7 +359,7 @@ Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer A
       <button type="button" data-passo="1">[Próxima]</button>
       <p class="livro-conta" aria-live="polite">Capa</p>
       <button type="button" id="livro-cheia" hidden>[Tela cheia]</button>
-      <a href="arquivos/BeMiB_TFG02_dossie-grafico_R05.pdf" target="_blank" rel="noopener">[Abrir o PDF]</a>
+      <a href="arquivos/BeMiB_dossie-grafico_R05-site.pdf" target="_blank" rel="noopener">[Abrir o PDF]</a>
     </div>
     <div class="folhas" data-capa>
       <img class="folha" alt="" width="1300" height="1839" hidden>
@@ -371,15 +381,9 @@ Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer A
 
 <section class="autoria wrap" id="autoria">
   <div class="abre">
-    <p class="tag">[Trabalho Final de Graduação] <span class="t">FAU-UFRJ · 2026.2</span></p>
-    <h2>Engenharia agêntica na arquitetura</h2>
-    <p class="sub">Criação de ferramenta bidirecional BIM–BEM para a avaliação de emissão de carbono operacional em edificações.</p>
-  </div>
-  <div class="creditos">
-    <div><p class="tag">[Autor]</p><p>Bruno Heringer</p></div>
-    <div><p class="tag">[Orientador]</p><p>Prof. Lucas Rosse Caldas</p></div>
-    <div><p class="tag">[Banca]</p><p>Aline Calazans<br>Carolina Mendonça de Freitas Mendes de Souza</p></div>
-    <div><p class="tag">[Local e ano]</p><p>Rio de Janeiro · 2026</p></div>
+    <p class="tag">[Autoria] <span class="t">Rio de Janeiro · 2026</span></p>
+    <h2>Um projeto de Bruno Heringer.</h2>
+    <p class="sub">O BeMiB foi parte de um trabalho final, orientado pelo Prof. Lucas Rosse Caldas.</p>
   </div>
 </section>
 
@@ -389,10 +393,9 @@ Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer A
     <h2>Para instalar, ler, assistir e verificar.</h2>
   </div>
   <ul class="materiais">
-    <li><h3>Add-on BeMiB</h3><p>Instalador para o Archicad 29, em macOS com Apple Silicon. Usa o Ladybug Tools instalado na máquina.</p><span class="placeholder">Disponível após a banca</span></li>
-    <li><h3>Repositório</h3><p>Código, especificação e diário de versões, v1.0.</p><span class="placeholder">Disponível após a banca</span></li>
-    <li><h3>Dossiê gráfico</h3><p>A versão condensada do trabalho, em formato de revista A4. O PDF abre em páginas espelhadas.</p><a class="acesso" href="arquivos/BeMiB_TFG02_dossie-grafico_R05.pdf" target="_blank" rel="noopener">Ler o PDF (7 MB)</a></li>
-    <li><h3>Texto completo do TFG</h3><p>O trabalho completo, com os apêndices e a conferência independente. Versão 2026.2 R18, 93 páginas.</p><span class="placeholder">Disponível após a banca</span></li>
+    <li><h3>Add-on BeMiB</h3><p>Instalador para o Archicad 29, em macOS com Apple Silicon. Usa o Ladybug Tools instalado na máquina. Ainda não foi liberado.</p><a class="acesso" href="lista/">Entrar na lista de espera</a></li>
+    <li><h3>Repositório</h3><p>Código, especificação e diário de versões, v1.0.</p><span class="placeholder">Ainda não disponível</span></li>
+    <li><h3>Dossiê gráfico</h3><p>A versão condensada do trabalho, em formato de revista A4. O PDF abre em páginas espelhadas.</p><a class="acesso" href="arquivos/BeMiB_dossie-grafico_R05-site.pdf" target="_blank" rel="noopener">Ler o PDF (7 MB)</a></li>
     <li><h3>Vídeo completo</h3><p>O ciclo completo, gravado no Archicad.</p><span class="placeholder">Em breve</span></li>
   </ul>
 </section>
@@ -402,9 +405,10 @@ Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer A
 <footer class="copyright">
   <p>© 2026 Bruno Heringer – Haringer Arquitetura. Todos os direitos reservados.</p>
   <p>Conteúdo protegido por direitos autorais. É proibido reproduzir, adaptar ou usar este material, inclusive para mineração de texto e dados ou treinamento de inteligência artificial, sem autorização expressa do autor.</p>
-  <p class="folio">FAU-UFRJ · 2026.2 · R15</p>
+  <p class="folio">2026.2 · R18</p>
 </footer>
-<script src="mapas.js?v=R09"></script>
-<script src="script.js?v=R15"></script>
+<script src="mapas.js?v=R18"></script>
+<script src="trailer.js?v=R18"></script>
+<script src="script.js?v=R18"></script>
 </body>
 </html>

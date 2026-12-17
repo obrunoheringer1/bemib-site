@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeMiB · BEM inside Archicad, both ways</title>
+<meta name="description" content="BeMiB: an add-on for Archicad 29 that links BIM and BEM both ways to assess the operational carbon emissions of buildings.">
+<meta name="author" content="Bruno Heringer">
+<meta name="copyright" content="© 2026 Bruno Heringer – Haringer Arquitetura">
+<meta name="robots" content="noindex, noai, noimageai">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="BeMiB · BEM inside Archicad, both ways">
+<meta property="og:description" content="An add-on for Archicad 29 that links BIM and BEM both ways.">
+<meta property="og:url" content="https://obrunoheringer1.github.io/bemib-site/en/">
+<meta property="og:image" content="https://obrunoheringer1.github.io/bemib-site/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="tdm-reservation" content="1">
+<link rel="alternate" hreflang="pt-BR" href="https://obrunoheringer1.github.io/bemib-site/">
+<link rel="alternate" hreflang="en" href="https://obrunoheringer1.github.io/bemib-site/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://obrunoheringer1.github.io/bemib-site/zh/">
+<link rel="alternate" hreflang="x-default" href="https://obrunoheringer1.github.io/bemib-site/">
+<link rel="icon" href="../img/icone.svg">
+<link rel="stylesheet" href="../style.css?v=R18">
+</head>
+<body>
+<!--
+Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer Arquitetura.
+É proibido reproduzir, adaptar ou usar este material, inclusive para mineração de texto e dados ou treinamento de inteligência artificial, sem autorização expressa do autor.
+-->
+
+<header class="top wrap">
+  <a class="marca" href="#topo" aria-label="BeMiB, home"><img src="../img/logo.svg" alt="BeMiB, by Bruno Heringer" width="564" height="188"></a>
+  <div class="menu">
+    <nav class="links" aria-label="Sections">
+      <a href="#como">How it works</a>
+      <a href="#porque">Why</a>
+      <a href="#clima">Climate</a>
+      <a href="#resultados">Results</a>
+      <a href="#luz">Daylight</a>
+      <a href="#metodo">Method</a>
+      <a href="#dossie">Dossier</a>
+      <a href="#autoria">Credits</a>
+    </nav>
+    <p class="idiomas" role="group" aria-label="Language"><a href="../" lang="pt-BR" hreflang="pt-BR">PT</a> <a href="./" lang="en" hreflang="en" aria-current="true">EN</a> <a href="../zh/" lang="zh-CN" hreflang="zh-CN">中文</a></p>
+  </div>
+  <div class="topo-acoes">
+    <a class="btn btn--ghost" href="#dossie">Read</a>
+    <a class="btn" href="waitlist/">Waitlist</a>
+  </div>
+</header>
+
+<main id="topo">
+
+<section class="hero">
+  <div class="hero-texto wrap">
+    <p class="tag">[Add-on] <span class="t">Archicad 29 · Honeybee · EnergyPlus</span></p>
+    <h1 class="fluxo">
+      <span class="so-leitor">BIM and BEM, both ways</span>
+      <svg viewBox="0 0 263.4 318" aria-hidden="true" focusable="false">
+        <path d="M38.1 100L0 100L0 0L42.4 0Q55.9 0 63.7 7.9Q71.9 15.6 71.9 26.9Q71.9 39.4 61 45.9L61 46Q67.6 48.7 71.6 54.8Q75.6 60.9 75.6 68.9Q75.6 83.1 66.9 91.7Q58.1 100 38.1 100zM19.3 56L19.3 82.1L42.6 82.1Q56.3 82.1 56.3 68.9Q56.3 62.7 52.6 59.4Q49 56 42.7 56zM19.3 17.9L19.3 40.3L40 40.3Q46 40.3 49.3 37.5Q52.6 34.7 52.6 29.3Q52.6 17.9 40 17.9zM107.7 100L88.4 100L88.4 0L107.7 0zM145 100L126.3 100L126.3 0L146.1 0L175.1 64.9L175.4 64.9L204.4 0L224.4 0L224.4 100L205.6 100L205.6 38.6L205.3 38.6L176.9 100L173.7 100L145.3 38.6L145 38.6z"/>
+        <path d="M112.7 198v-58h-8.5l10.5-20 10.5 20h-8.5v58z"/>
+        <path class="bem" d="M146.7 120v58h-8.5l10.5 20 10.5-20h-8.5v-58z"/>
+        <path class="bem" transform="translate(0 218)" d="M38.1 100L0 100L0 0L42.4 0Q55.9 0 63.7 7.9Q71.9 15.6 71.9 26.9Q71.9 39.4 61 45.9L61 46Q67.6 48.7 71.6 54.8Q75.6 60.9 75.6 68.9Q75.6 83.1 66.9 91.7Q58.1 100 38.1 100zM19.3 56L19.3 82.1L42.6 82.1Q56.3 82.1 56.3 68.9Q56.3 62.7 52.6 59.4Q49 56 42.7 56zM19.3 17.9L19.3 40.3L40 40.3Q46 40.3 49.3 37.5Q52.6 34.7 52.6 29.3Q52.6 17.9 40 17.9zM151 100L87.7 100L87.7 0L151 0L151 17.9L107 17.9L107 40.3L147 40.3L147 57.4L107 57.4L107 82.1L151 82.1zM184 100L165.3 100L165.3 0L185.1 0L214.1 64.9L214.4 64.9L243.4 0L263.4 0L263.4 100L244.6 100L244.6 38.6L244.3 38.6L215.9 100L212.7 100L184.3 38.6L184 38.6z"/>
+      </svg>
+    </h1>
+    <p class="frase">BEM inside&nbsp;Archicad, <span>both ways.</span></p>
+    <p class="lead">A plug-in built with AI-assisted programming and a documented agentic engineering methodology. AI proposes, the author decides and checks, and every step is on record.</p>
+    <div class="acoes">
+      <a class="btn" href="#pitch">Watch the demo</a>
+      <a class="btn btn--ghost" href="#dossie">Read the dossier</a>
+    </div>
+  </div>
+  <div class="hero-video" aria-hidden="true">
+    <video id="previa" poster="../video/hero.jpg" width="1560" height="1300" autoplay muted loop playsinline preload="auto" disablepictureinpicture>
+      <source src="../video/hero-celular.mp4" type="video/mp4" media="(max-width: 720px), (max-height: 520px)">
+      <source src="../video/hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="hero-legenda"><span class="tag">[BeMiB viewport]</span> <span id="previa-legenda">Geometry read from Archicad</span> <button class="pausa" id="previa-pausa" type="button" aria-label="Pause the preview">[Pause]</button></p>
+</section>
+
+<section class="demo wrap" id="demonstracao">
+  <div class="bloco" id="pitch">
+  <p class="tag">[Trailer]</p>
+  <h2>BeMiB in 2 minutes.</h2>
+  <figure class="pitch">
+    <div class="pitch-quadro">
+      <video id="pitch-video" src="../video/pitch-en.mp4?v=R08" poster="../video/pitch-en.jpg?v=R08" width="1920" height="1080" playsinline controls preload="metadata">
+        <track kind="captions" srclang="en" label="English" src="../video/pitch-en.vtt?v=R08">
+      </video>
+      <button class="btn assistir" id="pitch-assistir" type="button" hidden>Watch, 2 min</button>
+    </div>
+    <figcaption>The problem, the tool, and the full loop: read, simulate, and decide. Narrated. Voice: OmniVoice. <button class="pausa" id="pitch-legenda" type="button" aria-pressed="false" hidden>[Turn captions on]</button></figcaption>
+  </figure>
+  </div>
+
+  <div class="bloco" id="como">
+  <p class="tag">[Feature demo]</p>
+  <h2>Step by step in Archicad.</h2>
+  <figure>
+    <video id="filme" src="../video/ler.mp4" poster="../video/ler.jpg" width="1760" height="838" muted playsinline controls preload="metadata" aria-describedby="filme-legenda"></video>
+    <figcaption id="filme-legenda" aria-live="polite">Reading the Muji Hut and the GUID of a wall. Sped up 2×. Interface in Portuguese.</figcaption>
+  </figure>
+  <div class="tempos" role="group" aria-label="Demo steps">
+    <button class="tempo" type="button" aria-pressed="true" data-clipe="ler" data-legenda="Reading the Muji Hut and the GUID of a wall. Sped up 2×. Interface in Portuguese.">
+      <span class="barra"><i></i></span> <span class="tag">[Archicad]</span> <strong>Read</strong> <span>Zone, faces, openings, materials, and the GUID of every element, straight from the BIM model.</span>
+    </button>
+    <button class="tempo" type="button" aria-pressed="false" data-clipe="simular" data-legenda="Simulating the reference: electric EUI of 148.19 kWh/m²·yr and B6 of 6.83 kgCO₂/m²·yr. Sped up 2×; actual simulation time, 18 s. Interface in Portuguese.">
+      <span class="barra"><i></i></span> <span class="tag">[Honeybee · EnergyPlus]</span> <strong>Simulate</strong> <span>A full year of energy, with the Rio de Janeiro weather file and the project’s own materials.</span>
+    </button>
+    <button class="tempo" type="button" aria-pressed="false" data-clipe="testar" data-legenda="Door P01 goes from 2.49 to 1.80 m wide in BEM only; electric EUI goes from 151.33 to 150.76 kWh/m²·yr. Sped up 3×; actual simulation time, 18 s. Interface in Portuguese.">
+      <span class="barra"><i></i></span> <span class="tag">[Scenario in BEM]</span> <strong>Test</strong> <span>The change is simulated and compared before it exists in BIM. The Archicad model stays as it is.</span>
+    </button>
+    <button class="tempo" type="button" aria-pressed="false" data-clipe="devolver" data-legenda="The request is confirmed, the door changes in Archicad, and the new reading gives the same 150.76 kWh/m²·yr. Sped up 3×. Interface in Portuguese.">
+      <span class="barra"><i></i></span> <span class="tag">[BCF request]</span> <strong>Return</strong> <span>The scenario becomes a change request, which the model’s author accepts or rejects in Archicad.</span>
+    </button>
+  </div>
+  </div>
+</section>
+
+<section class="porque wrap" id="porque">
+  <div class="abre">
+    <p class="tag">[Why]</p>
+    <h2>Two models describe the same building but don’t talk to each other.</h2>
+    <p>Building Information Modeling (BIM) describes the geometry, the materials, and the identity of each element. Building Energy Modeling (BEM) simulates thermal behavior and energy use. Between the two there is a translation barrier.</p>
+  </div>
+  <div class="problema">
+    <div class="antes">
+      <p class="tag">[Conventional process]</p>
+      <ul>
+        <li>Exporting loses information</li>
+        <li>Results rarely make it back to the design model</li>
+        <li>Energy assessment is left for the end</li>
+      </ul>
+    </div>
+    <div class="depois">
+      <p class="tag">[With BeMiB]</p>
+      <ul>
+        <li>Direct reading of the model, element by element, with GUIDs</li>
+        <li>Every result anchored to the element that produced it</li>
+        <li>Back to the design through BCF, without leaving Archicad</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="big">28%<small>of global energy use comes from the buildings and construction sector</small></div>
+    <div class="big">37%<small>of global CO₂ emissions come from the buildings and construction sector</small></div>
+    <p class="fonte">Source: <a href="https://doi.org/10.59117/20.500.11822/49531" target="_blank" rel="noopener">UNEP (2026, pp. 36 and 45)</a>, Global Status Report for Buildings and Construction 2025–2026. Energy: 2024 data.</p>
+  </div>
+</section>
+
+<section class="clima wrap" id="clima">
+  <div class="abre">
+    <p class="tag">[Climate]</p>
+    <h2>Global thermal demand: from heating to cooling.</h2>
+    <p>Between 1960–1964 and 2019–2023, 116 of 213 countries changed class on the map, all of them toward cooling. Four flipped from heating-dominated to cooling-dominated: Rwanda, Morocco, Peru, and Iran. None went the other way.</p>
+  </div>
+  <div class="mapas" id="mapas">
+    <div class="mapas-barra">
+      <p class="pais"><label class="tag" for="pais">[Country]</label> <select id="pais"></select></p>
+      <div class="zoom" role="group" aria-label="Zoom the maps">
+        <button type="button" data-zoom="0.5" aria-label="Zoom out">−</button>
+        <button type="button" data-zoom="2" aria-label="Zoom in">+</button>
+        <button type="button" data-zoom="0">[Full map]</button>
+      </div>
+      <p class="leitura" id="pais-leitura" aria-live="polite"></p>
+    </div>
+    <figure class="mapa">
+      <figcaption><span class="tag">[1960–2023]</span> Average balance over the 64 years of the series, CDD minus HDD, in °C-days per year.</figcaption>
+      <div class="mapa-quadro" data-mapa="saldo" role="img" aria-label="World map of the average balance between cooling and heating degree days, from 1960 to 2023: heating dominates at high latitudes; cooling, in the tropics."></div>
+      <div class="escala"><div class="escala-cor"><i style="background:#0d0d2b"></i><i style="background:#3d2a63"></i><i style="background:#6b5fa8"></i><i style="background:#b9a9d6"></i><i style="background:#ffe0a8"></i><i style="background:#ffb366"></i><i style="background:#ff7a2e"></i><i style="background:#cc3300"></i></div><div class="escala-n"><span class="larga" style="left:12.5%">−7,590</span><span style="left:25%">−5,720</span><span class="larga" style="left:37.5%">−4,140</span><span style="left:50%">0</span><span class="larga" style="left:62.5%">+3,210</span><span style="left:75%">+4,530</span><span class="larga" style="left:87.5%">+5,290</span></div><p><span>← heating dominates</span><span>cooling dominates →</span></p></div>
+    </figure>
+    <figure class="mapa">
+      <figcaption><span class="tag">[Comparison]</span> Change in the ratio (CDD − HDD) / (CDD + HDD) between 1960–1964 and 2019–2023.</figcaption>
+      <div class="mapa-quadro" data-mapa="variacao" role="img" aria-label="World map of the change in dominance between 1960–1964 and 2019–2023: no country moved toward heating. Dominance flipped in Rwanda, Morocco, Peru, and Iran."></div>
+      <div class="escala"><div class="escala-cor" style="background:linear-gradient(to right,#0d0d2b,#2d1b4e 10%,#4a3f83 20%,#6b5fa8 30%,#9b8bc4 40%,#d9c9e8 45%,#f5f5f5 50%,#ffe4b5 55%,#ffc99a 60%,#ffb366 70%,#ff8c42 80%,#ff6b1a 90%,#cc3300)"></div><div class="escala-n"><span style="left:0%">−0.20</span><span class="larga" style="left:18.1%">−0.10</span><span class="larga" style="left:29.7%">−0.05</span><span style="left:50%">0</span><span class="larga" style="left:70.3%">+0.05</span><span class="larga" style="left:81.9%">+0.10</span><span style="left:100%">+0.20</span></div><p><span>← toward heating</span><span>toward cooling →</span></p></div>
+    </figure>
+    <noscript><p class="nota">The maps need JavaScript.</p></noscript>
+  </div>
+  <div class="mapas-notas">
+    <div>
+      <p class="tag">[CDD and HDD]</p>
+      <p><strong>CDD</strong>, cooling degree days: the sum, over the year, of the degrees by which each day’s mean temperature exceeds 18 °C. <strong>HDD</strong>, heating degree days: the same, for days below 18 °C. A day at 24 °C adds 6 CDD; a day at 10 °C adds 8 HDD.</p>
+    </div>
+    <div>
+      <p class="tag">[Black outline]</p>
+      <p>The four countries where dominance flipped, with the ratio at both ends of the series: Rwanda (−0.03 → +0.80), Morocco (−0.14 → +0.19), Peru (−0.03 → +0.12), and Iran (−0.16 → +0.10).</p>
+    </div>
+    <div>
+      <p class="tag">[How to read]</p>
+      <p>Hover over or tap a country to see its values. To zoom, use + and −, pinch, or Ctrl with the scroll wheel; drag to move. The two maps move together. In the upper map, eight classes, in quartiles on each side of the balance point.</p>
+    </div>
+  </div>
+  <p class="fonte">Source: prepared by the author (2026), with data from the World Bank, Climate Change Knowledge Portal (EN.CLC.CDDY.XD and EN.CLC.HDDY.XD). Country outlines: Natural Earth.</p>
+</section>
+
+<section class="evolucao wrap" id="evolucao">
+  <div class="abre">
+    <p class="tag">[Intended approach]</p>
+    <h2>The energy model evolves with the design.</h2>
+    <p>Changes accepted by the designer go back to the source element, and BEM gains detail alongside BIM at every phase, from massing study to finished building.</p>
+  </div>
+  <div class="lods">
+    <p class="eixo bim"><strong>BIM</strong> <span class="tag">[Design model]</span></p>
+    <p class="eixo bem"><strong>BEM</strong> <span class="tag">[Energy model]</span></p>
+    <div class="lod" role="group" aria-labelledby="lod100" style="--c:2">
+      <h3 id="lod100">LOD 100</h3>
+      <img class="bim" src="../img/lod/bim-100.svg" alt="House in BIM, LOD 100" width="224" height="168" loading="lazy">
+      <p class="bim-t">Massing</p>
+      <img class="setas" src="../img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="../img/lod/bem-100.svg" alt="The same house in BEM, LOD 100" width="224" height="206" loading="lazy">
+      <p class="bem-t">One zone: area and volume</p>
+    </div>
+    <div class="lod" role="group" aria-labelledby="lod200" style="--c:3">
+      <h3 id="lod200">LOD 200</h3>
+      <img class="bim" src="../img/lod/bim-200.svg" alt="House in BIM, LOD 200" width="224" height="168" loading="lazy">
+      <p class="bim-t">Approximate shape and roof</p>
+      <img class="setas" src="../img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="../img/lod/bem-200.svg" alt="The same house in BEM, LOD 200" width="224" height="206" loading="lazy">
+      <p class="bem-t">Generic envelope, openings as % of façade</p>
+    </div>
+    <div class="lod" role="group" aria-labelledby="lod300" style="--c:4">
+      <h3 id="lod300">LOD 300</h3>
+      <img class="bim" src="../img/lod/bim-300.svg" alt="House in BIM, LOD 300" width="224" height="168" loading="lazy">
+      <p class="bim-t">Defined geometry and openings</p>
+      <img class="setas" src="../img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="../img/lod/bem-300.svg" alt="The same house in BEM, LOD 300" width="224" height="206" loading="lazy">
+      <p class="bem-t">Zones by room, openings, and assemblies</p>
+    </div>
+    <div class="lod" role="group" aria-labelledby="lod400" style="--c:5">
+      <h3 id="lod400">LOD 400</h3>
+      <img class="bim" src="../img/lod/bim-400.svg" alt="House in BIM, LOD 400" width="224" height="168" loading="lazy">
+      <p class="bim-t">Construction detailing</p>
+      <img class="setas" src="../img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="../img/lod/bem-400.svg" alt="The same house in BEM, LOD 400" width="224" height="206" loading="lazy">
+      <p class="bem-t">Shading, context, and wall layers</p>
+    </div>
+    <div class="lod" role="group" aria-labelledby="lod500" style="--c:6">
+      <h3 id="lod500">LOD 500</h3>
+      <img class="bim" src="../img/lod/bim-500.svg" alt="House in BIM, LOD 500" width="224" height="168" loading="lazy">
+      <p class="bim-t">As built</p>
+      <img class="setas" src="../img/lod/setas.svg" alt="" width="26" height="38" loading="lazy">
+      <img class="bem" src="../img/lod/bem-500.svg" alt="The same house in BEM, LOD 500" width="224" height="206" loading="lazy">
+      <p class="bem-t">Calibrated against metered use</p>
+    </div>
+  </div>
+  <p class="nota">LOD: the model’s level of development. In version 1.0, BeMiB does not calibrate the model against metered use.</p>
+</section>
+
+<section class="caso" id="resultados">
+  <div class="wrap abre">
+    <p class="tag">[Case study]</p>
+    <h2>Muji Hut in Rio de Janeiro: three states, final numbers.</h2>
+    <div class="cols">
+      <p>A Muji Hut modeled in Archicad, with one 11.22&nbsp;m² zone, simulated with the weather file for Rio’s Galeão airport. Three states went from BIM to BEM: the reference; intervention N1, which changes the brick in the walls (λ from 0.121 to 0.439 W/m·K, per INI-C, Brazil’s energy labeling rule for commercial buildings); and N1 + G2, which also narrows door P01 from 2.49&nbsp;m to 1.80&nbsp;m, keeping its height at 2.10&nbsp;m.</p>
+      <p class="dim">BeMiB ran the three final simulations on December 7, 2026, with the surrounding shading context. Their results are the numbers in the dossier.</p>
+    </div>
+  </div>
+  <div class="wrap dados">
+    <figure class="volume">
+      <img src="../img/muji-hut-3d.png" alt="Dimensioned perspective drawing of the Muji Hut zone" loading="lazy" width="1340" height="1030">
+      <figcaption><span class="tag">[Zone]</span> The volume and its dimensions, as BeMiB reads it. In meters, with decimal commas.</figcaption>
+    </figure>
+    <div class="tabela">
+      <table>
+        <thead><tr><th>State</th><th>Thermal demand<span>kWh/<wbr>m²·yr</span></th><th>Electric EUI<span>kWh/<wbr>m²·yr</span></th><th>B6<span>kgCO₂/<wbr>m²·yr</span></th></tr></thead>
+        <tbody>
+          <tr><th>Reference</th><td>394.91</td><td>148.19</td><td>6.83</td></tr>
+          <tr><th>N1, clay brick</th><td>405.89<span>+2.78%</span></td><td>151.33<span>+2.12%</span></td><td>6.98</td></tr>
+          <tr><th>N1 + G2, 1.80 m door</th><td>403.88<span>+2.27%</span></td><td>150.76<span>+1.74%</span></td><td>6.95</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="wrap telas">
+    <figure>
+      <img src="../img/eui-b6-en.png" alt="Bar chart: electric EUI and B6 in the three states" loading="lazy" width="1838" height="740">
+      <figcaption><span class="tag">[Chart]</span> Electric EUI and B6 by state.</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/consumo-uso-final-en.png" alt="Stacked bar chart: energy by end use in the three states" loading="lazy" width="1838" height="640">
+      <figcaption><span class="tag">[Chart]</span> Energy by end use.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="luz wrap" id="luz">
+  <div class="abre">
+    <p class="tag">[Daylight]</p>
+    <h2>The same door also changes the light in the room.</h2>
+    <p>In the same panel, BeMiB simulates a year of daylight at 165 points in the room. With the smaller door, the area below 300 lux grows in the two corners beside it.</p>
+  </div>
+  <div class="plantas">
+    <figure>
+      <img src="../img/luz-antes-en.png" alt="Floor plan of the room with median illuminance in the reference: two cells below 300 lux, in the lower left corner" loading="lazy" width="930" height="530">
+      <figcaption><span class="tag">[Reference]</span> 2.49 m door.</figcaption>
+      <div class="big">98.8%<small>sDA in the reference</small></div>
+    </figure>
+    <figure>
+      <img src="../img/luz-depois-en.png" alt="Floor plan of the room with median illuminance in N1 + G2: six cells below 300 lux, five in the lower left corner and one in the lower right" loading="lazy" width="930" height="530">
+      <figcaption><span class="tag">[N1 + G2]</span> 1.80 m door.</figcaption>
+      <div class="big">96.4%<small>sDA with the smaller door</small></div>
+    </figure>
+  </div>
+  <p class="nota">Maps: median daylight illuminance between 8 a.m. and 6 p.m., 0.75 m above the floor. sDA, spatial daylight autonomy: the share of points with at least 300 lux for at least 50% of the hours. UDI, useful daylight illuminance, between 100 and 3,000 lux, was 89.6% in both states. Simulations run on December 15, 2026; sDA varies slightly from run to run.</p>
+</section>
+
+<section class="prova wrap" id="verificacao">
+  <div class="abre">
+    <p class="tag">[Verification]</p>
+    <h2>No number without a cross-check.</h2>
+  </div>
+  <div class="cols">
+    <div>
+      <div class="big">0.06%<small>largest difference between the hand calculation and BeMiB</small></div>
+      <p>The areas, volumes, and energy components of the reference state were checked by hand, face by face, against BeMiB’s reading.</p>
+    </div>
+    <div>
+      <div class="big">9 × 3<small>indicators and states, with differences below 0.1%</small></div>
+      <p>An independent check rebuilt the model in Grasshopper, outside BeMiB, and compared nine indicators in three states: the differences ranged from −0.008% to +0.062%, within the 1% tolerance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="metodo wrap" id="metodo">
+  <div class="abre">
+    <p class="tag">[Method]</p>
+    <h2>Agentic engineering, with human auditing.</h2>
+  </div>
+  <div class="cols">
+    <p>The tool was built through agentic engineering: a specification written before the code, curated context, small tasks, tests, version control, and a human audit at every milestone. Writing the code within this method is AI-assisted programming, and is declared as such.</p>
+    <p class="dim">The whole process is recorded in a log: what AI proposed, what the author decided, and the AI errors found and corrected along the way, treated as methodological evidence. The design decisions, the approvals, and the rejections are the author’s.</p>
+  </div>
+</section>
+
+<section class="dossie wrap" id="dossie">
+  <div class="abre">
+    <p class="tag">[Visual dossier · in Portuguese]</p>
+    <h2>Leaf through the dossier.</h2>
+  </div>
+  <div class="livro" id="livro" data-paginas="49" tabindex="0" role="group" aria-label="Visual dossier in facing pages, in Portuguese. Use the arrow keys to leaf through it.">
+    <div class="livro-barra">
+      <button type="button" data-passo="-1">[Previous]</button>
+      <button type="button" data-passo="1">[Next]</button>
+      <p class="livro-conta" aria-live="polite">Cover</p>
+      <button type="button" id="livro-cheia" hidden>[Full screen]</button>
+      <a href="../arquivos/BeMiB_dossie-grafico_R05-site.pdf" target="_blank" rel="noopener">[Open the PDF]</a>
+    </div>
+    <div class="folhas" data-capa>
+      <img class="folha" alt="" width="1300" height="1839" hidden>
+      <img class="folha" src="../dossie/p01.webp" alt="Cover of the visual dossier, in Portuguese: Agentic Engineering in Architecture" width="1300" height="1839" loading="lazy">
+    </div>
+    <div class="livro-capitulos" role="group" aria-label="Go to">
+      <button type="button" data-pagina="6">Abstract</button>
+      <button type="button" data-pagina="10">Contents</button>
+      <button type="button" data-pagina="14">Introduction</button>
+      <button type="button" data-pagina="16">Background</button>
+      <button type="button" data-pagina="24">Method</button>
+      <button type="button" data-pagina="36">Tool</button>
+      <button type="button" data-pagina="40">Results</button>
+      <button type="button" data-pagina="46">Conclusion</button>
+      <button type="button" data-pagina="48">References</button>
+    </div>
+  </div>
+</section>
+
+<section class="autoria wrap" id="autoria">
+  <div class="abre">
+    <p class="tag">[Credits] <span class="t">Rio de Janeiro · 2026</span></p>
+    <h2>A project by Bruno Heringer.</h2>
+    <p class="sub">BeMiB was part of a final project, advised by Prof. Lucas Rosse Caldas.</p>
+  </div>
+</section>
+
+<section class="baixar wrap" id="baixar">
+  <div class="abre">
+    <p class="tag">[Download and read]</p>
+    <h2>Install, read, watch, and verify.</h2>
+  </div>
+  <ul class="materiais">
+    <li><h3>BeMiB add-on</h3><p>Add-on installer for Archicad 29, on macOS with Apple silicon. Uses the copy of Ladybug Tools installed on the machine. Not released yet.</p><a class="acesso" href="waitlist/">Join the waitlist</a></li>
+    <li><h3>Repository</h3><p>Code, specification, and version log, v1.0.</p><span class="placeholder">Not available yet</span></li>
+    <li><h3>Visual dossier</h3><p>The condensed version of the work, in A4 magazine format, in Portuguese. The PDF opens in facing pages.</p><a class="acesso" href="../arquivos/BeMiB_dossie-grafico_R05-site.pdf" target="_blank" rel="noopener">Read the PDF (7 MB)</a></li>
+    <li><h3>Full video</h3><p>The full loop, recorded in Archicad.</p><span class="placeholder">Coming soon</span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="copyright">
+  <p>© 2026 Bruno Heringer – Haringer Arquitetura. All rights reserved.</p>
+  <p>Content protected by copyright. Reproducing, adapting, or using this material, including for text and data mining or for training artificial intelligence, is prohibited without the author’s express permission.</p>
+  <p class="folio">2026.2 · R18</p>
+</footer>
+<script src="../mapas.js?v=R18"></script>
+<script src="../mapas-nomes-en.js?v=R18"></script>
+<script src="../trailer.js?v=R18"></script>
+<script src="../script.js?v=R18"></script>
+</body>
+</html>

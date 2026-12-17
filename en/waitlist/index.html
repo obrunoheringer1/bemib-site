@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waitlist · BeMiB</title>
+<meta name="description" content="Join the waitlist for BeMiB, the add-on that links BIM and BEM inside Archicad 29.">
+<meta name="author" content="Bruno Heringer">
+<meta name="copyright" content="© 2026 Bruno Heringer – Haringer Arquitetura">
+<meta name="robots" content="noindex, noai, noimageai">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="BeMiB waitlist">
+<meta property="og:description" content="The add-on that links BIM and BEM inside Archicad 29. Watch the trailer and join the list.">
+<meta property="og:url" content="https://obrunoheringer1.github.io/bemib-site/en/waitlist/">
+<meta property="og:image" content="https://obrunoheringer1.github.io/bemib-site/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="tdm-reservation" content="1">
+<link rel="alternate" hreflang="pt-BR" href="https://obrunoheringer1.github.io/bemib-site/lista/">
+<link rel="alternate" hreflang="en" href="https://obrunoheringer1.github.io/bemib-site/en/waitlist/">
+<link rel="alternate" hreflang="zh-CN" href="https://obrunoheringer1.github.io/bemib-site/zh/waitlist/">
+<link rel="alternate" hreflang="x-default" href="https://obrunoheringer1.github.io/bemib-site/lista/">
+<link rel="icon" href="../../img/icone.svg">
+<link rel="stylesheet" href="../../style.css?v=R18">
+<link rel="stylesheet" href="../../lista/lista.css?v=R18">
+</head>
+<body class="pagina-lista">
+<!--
+Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer Arquitetura.
+É proibido reproduzir, adaptar ou usar este material, inclusive para mineração de texto e dados ou treinamento de inteligência artificial, sem autorização expressa do autor.
+-->
+
+<header class="top wrap">
+  <a class="marca" href="../" aria-label="BeMiB, home page"><img src="../../img/logo.svg" alt="BeMiB, by Bruno Heringer" width="564" height="188"></a>
+  <p class="idiomas" role="group" aria-label="Language"><a href="../../lista/" lang="pt-BR" hreflang="pt-BR">PT</a> <a href="./" lang="en" hreflang="en" aria-current="true">EN</a> <a href="../../zh/waitlist/" lang="zh-CN" hreflang="zh-CN">中文</a></p>
+  <a class="btn btn--ghost" href="../">Back to the site</a>
+</header>
+
+<main class="lista wrap">
+
+<div class="lista-video">
+  <p class="tag">[Waitlist]</p>
+  <h1>Join the BeMiB waitlist.</h1>
+  <p class="chamada">The add-on isn’t out yet. Leave your details and get an email when it is.</p>
+  <figure class="pitch">
+    <div class="pitch-quadro">
+      <video id="pitch-video" src="../../video/pitch-en.mp4?v=R08" poster="../../video/pitch-en.jpg?v=R08" width="1920" height="1080" playsinline controls preload="metadata">
+        <track kind="captions" srclang="en" label="English" src="../../video/pitch-en.vtt?v=R08">
+      </video>
+      <button class="btn assistir" id="pitch-assistir" type="button" hidden>Watch, 2 min</button>
+    </div>
+    <figcaption>The problem, the tool, and the full loop: read, simulate, and decide. Narrated. Voice: OmniVoice. <button class="pausa" id="pitch-legenda" type="button" aria-pressed="false" hidden>[Turn captions on]</button></figcaption>
+  </figure>
+</div>
+
+<div class="cadastro">
+  <form id="cadastro" method="post" novalidate>
+    <h2>Your details</h2>
+    <div class="campo"><label for="nome">Name</label><input id="nome" name="nome" type="text" maxlength="120" autocomplete="name" required></div>
+    <div class="campo"><label for="email">Email</label><input id="email" name="email" type="email" maxlength="160" autocomplete="email" inputmode="email" required></div>
+    <div class="campo"><label for="atuacao">What you do</label>
+      <select id="atuacao" name="atuacao" required><option value="">Choose</option><option value="Arquitetura">Architecture</option><option value="Engenharia">Engineering</option><option value="Estudante">Student</option><option value="Ensino ou pesquisa">Teaching or research</option><option value="Escritório ou construtora">Design firm or construction company</option><option value="Outra">Other</option></select></div>
+    <div class="par">
+      <div class="campo"><label for="instituicao">Organization <span>(optional)</span></label><input id="instituicao" name="instituicao" type="text" maxlength="120" autocomplete="organization"></div>
+      <div class="campo"><label for="cidade">City <span>(optional)</span></label><input id="cidade" name="cidade" type="text" maxlength="80" autocomplete="address-level2"></div>
+    </div>
+    <div class="campo"><label for="computador">Computer</label>
+      <select id="computador" name="computador" required><option value="">Choose</option><option value="Mac com Apple Silicon (M1 ou mais novo)">Mac with Apple silicon (M1 or newer)</option><option value="Mac com Intel">Intel-based Mac</option><option value="Windows">Windows</option></select>
+      <p class="nota-campo" id="nota-computador" hidden>For now, BeMiB only runs on Macs with Apple silicon. You can still join the list.</p></div>
+    <div class="campo"><label for="archicad">Archicad version</label>
+      <select id="archicad" name="archicad" required><option value="">Choose</option><option value="Archicad 29">Archicad 29</option><option value="Archicad 28 ou anterior">Archicad 28 or earlier</option><option value="Ainda não uso o Archicad">I don’t use Archicad yet</option></select></div>
+    <div class="campo"><label for="uso">How do you plan to use BeMiB? <span>(optional)</span></label><textarea id="uso" name="uso" rows="2" maxlength="500"></textarea></div>
+    <div class="nao-preencher" aria-hidden="true"><label>Leave this blank <input name="site" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <div class="campo autorizo"><input id="autorizo" name="autorizo" type="checkbox" required><label for="autorizo">I authorize Bruno Heringer to keep these details to notify me about BeMiB and to invite me to test it.</label></div>
+    <button class="btn" type="submit" disabled>Join the list</button>
+    <p class="aviso" id="aviso" role="alert"></p>
+    <noscript><p class="aviso">Signing up requires JavaScript.</p></noscript>
+  </form>
+
+  <div id="pronto" role="status" tabindex="-1" hidden>
+    <p class="tag">[Done]</p>
+    <h2 id="pronto-titulo">You’re on the list.</h2>
+    <p id="pronto-texto"></p>
+    <p><a class="acesso" href="../">Back to the site</a></p>
+  </div>
+
+  <details class="privacidade">
+    <summary>How your data is kept</summary>
+    <p>Your data is kept by Bruno Heringer, the author of BeMiB, in a private spreadsheet on Google Drive. Google’s servers may be outside Brazil and outside your country.</p>
+    <p>Your data is used only to notify you when BeMiB is released and to invite you to test it. It is not sold or passed on.</p>
+    <p>Your data is kept until you leave the list or until 12 months after the release.</p>
+  </details>
+  <details class="privacidade" id="sair">
+    <summary>I want to leave the list</summary>
+    <form id="saida" method="post" novalidate>
+      <div class="campo"><label for="saida-email">The email you signed up with</label><input id="saida-email" name="email" type="email" maxlength="160" autocomplete="email" inputmode="email" required></div>
+      <button class="btn btn--claro" type="submit" disabled>Delete my data</button>
+      <p class="aviso" id="saida-aviso" role="alert"></p>
+    </form>
+  </details>
+</div>
+
+</main>
+
+<footer class="copyright">
+  <p class="credito">BeMiB was part of a final project, advised by Prof. Lucas Rosse Caldas.</p>
+  <p>© 2026 Bruno Heringer – Haringer Arquitetura. All rights reserved.</p>
+  <p>Content protected by copyright. Reproducing, adapting, or using this material, including for text and data mining or for training artificial intelligence, is prohibited without the author’s express permission.</p>
+</footer>
+
+<script src="../../trailer.js?v=R18"></script>
+<script src="../../lista/lista.js?v=R18"></script>
+</body>
+</html>
