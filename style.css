@@ -48,8 +48,9 @@ ul { list-style: none; }
   font-size: 0.72rem; font-weight: 600; line-height: 1.4;
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
 }
-.tag .t { font-weight: 300; color: var(--secondary); }
-.dim { color: var(--secondary); font-weight: 300; }
+/* A segunda voz vai no peso regular: no ultraleve, o texto quase some na tela. */
+.tag .t { font-weight: 400; color: var(--secondary); }
+.dim { color: var(--secondary); }
 .placeholder { color: var(--secondary); font-weight: 400; font-size: 0.85rem; }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; }
@@ -88,11 +89,15 @@ nav.links a:hover { color: var(--ink); }
   padding-top: 112px; padding-bottom: 88px;
 }
 .hero-texto { width: 100%; }
-.hero h1 {
-  font-size: clamp(2.4rem, 5.6vw, 4.8rem); line-height: 0.98;
-  letter-spacing: -0.025em; max-width: 12ch; margin-top: 20px;
-}
-.hero .lead { font-size: 1.05rem; max-width: 38ch; margin-top: 32px; }
+/* BIM e BEM com as setas do fluxo, como na primeira tela do site do TFG 02 de setembro.
+   A seta preta sobe do BEM para o BIM; a roxa desce do BIM para o BEM. O desenho é traçado: não depende de fonte instalada. */
+.fluxo { margin-top: 24px; }
+.fluxo svg { display: block; height: clamp(180px, min(20.4vw, 32.5svh), 360px); width: auto; }
+.fluxo .bem { fill: var(--c2); }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.frase { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.01em; margin-top: 30px; }
+.frase span { white-space: nowrap; }
+.hero .lead { font-size: 1.05rem; max-width: 38ch; margin-top: 12px; }
 .hero .acoes { margin-top: 32px; display: flex; gap: 10px; flex-wrap: wrap; }
 .hero-video {
   position: absolute; inset: 0 0 0 36%; z-index: -2; overflow: hidden; background: var(--viewport);
@@ -109,7 +114,7 @@ nav.links a:hover { color: var(--ink); }
   content: ''; position: absolute; inset: 0 0 0 36%; z-index: -1; pointer-events: none;
   background:
     linear-gradient(to top, #FFF 0, rgba(255, 255, 255, 0) 22%),
-    linear-gradient(to right, #FFF 0, rgba(255, 255, 255, 0.88) 12%, rgba(255, 255, 255, 0.3) 30%, rgba(255, 255, 255, 0) 46%);
+    linear-gradient(to right, #FFF 0, rgba(255, 255, 255, 0.75) 7%, rgba(255, 255, 255, 0.25) 14%, rgba(255, 255, 255, 0) 21%);
 }
 .hero-legenda {
   position: absolute; right: var(--margin-r); bottom: 30px; max-width: none;
@@ -320,7 +325,7 @@ thead th {
   background: var(--field); color: var(--paper); text-align: left; vertical-align: top;
   padding: 14px 16px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
 }
-thead th span, tbody td span { display: block; font-weight: 300; letter-spacing: 0; text-transform: none; }
+thead th span, tbody td span { display: block; font-weight: 400; letter-spacing: 0; text-transform: none; }
 thead th span { color: var(--folio); margin-top: 2px; font-size: 0.8rem; }
 tbody th, tbody td { padding: 14px 16px; text-align: left; vertical-align: top; }
 tbody th { font-weight: 600; }
@@ -343,7 +348,7 @@ tbody tr:nth-child(even) { background: var(--tint); }
 }
 .autoria .tag { color: var(--paper); }
 .autoria .tag .t, .autoria .sub { color: var(--folio); }
-.autoria .sub { font-weight: 300; max-width: 44ch; }
+.autoria .sub { max-width: 44ch; }
 .creditos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px var(--gutter); }
 .creditos .tag { color: var(--folio); margin-bottom: 6px; }
 .creditos p:not(.tag) { font-size: 0.95rem; }
@@ -375,6 +380,8 @@ tbody tr:nth-child(even) { background: var(--tint); }
   /* Telas médias: o modelo recua para a direita e o parágrafo estreita, para um não encostar no outro. */
   .hero-video, .hero::before { left: 41%; }
   .hero .lead { max-width: 33ch; }
+  .fluxo svg { height: clamp(180px, min(27vw, 28svh), 260px); }
+  .frase { max-width: 22ch; }  /* em duas linhas, para não passar por cima do modelo */
 }
 @media (max-width: 1080px) {
   /* O menu passa para a segunda linha. */
@@ -404,10 +411,15 @@ tbody tr:nth-child(even) { background: var(--tint); }
 }
 @media (max-width: 720px) {
   /* No celular, o vídeo vem inteiro abaixo do texto, em vez de ficar atrás dele. */
-  .hero { display: block; min-height: 0; padding: 6vh 0 28px; }
+  .hero { display: block; min-height: 0; padding: 0 0 28px; }
   .hero::before { display: none; }
   .hero-video { position: relative; inset: auto; z-index: auto; margin-top: 36px; aspect-ratio: 6 / 5; }
   .hero .lead { max-width: 38ch; }
+  /* Título, texto e botões cabem na primeira tela. */
+  .fluxo { margin-top: 18px; }
+  .fluxo svg { height: clamp(150px, 42vw, 210px); }
+  .frase { margin-top: 20px; }
+  .hero .acoes { margin-top: 24px; }
   .hero-legenda { position: static; padding: 14px var(--margin-r) 0 var(--margin-l); text-align: left; }
   .pausa { display: block; margin-left: 0; }
   .assistir { position: static; display: block; width: 100%; margin-top: 12px; }
@@ -428,10 +440,6 @@ tbody tr:nth-child(even) { background: var(--tint); }
   thead th { font-size: 0.66rem; letter-spacing: 0.04em; }
   thead th span, tbody td span { font-size: 0.72rem; }
   thead th span { max-width: 5em; }  /* as três unidades quebram igual */
-}
-@media (max-width: 720px), (max-height: 520px) {
-  /* Na tela do celular, o peso ultraleve some: a segunda voz passa ao regular. */
-  .dim, .tag .t, .autoria .sub, thead th span, tbody td span { font-weight: 400; }
 }
 @media (max-height: 520px) {
   /* Celular deitado: o pitch ocupa a altura da tela, o dossiê, a largura, e a barra dos mapas não tapa o mapa. */

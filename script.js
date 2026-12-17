@@ -12,19 +12,37 @@
     t.querySelector('i').style.width = f * 100 + '%';
   });
 
+  // Enquanto um clipe toca, baixa os seguintes, um por vez, para cada passo começar na hora.
+  const guardados = {};
+  function adiantar(i) {
+    const n = tempos[i] && tempos[i].dataset.clipe;
+    if (!n || n in guardados || (navigator.connection && navigator.connection.saveData)) return;
+    guardados[n] = '';
+    new Image().src = `video/${n}.jpg`;
+    fetch(`video/${n}.mp4`).then(r => r.ok ? r.blob() : Promise.reject())
+      .then(b => { guardados[n] = URL.createObjectURL(b); adiantar(i + 1); })
+      .catch(() => { delete guardados[n]; });
+  }
+
   function abrir(i, iniciar) {
     atual = i;
     const t = tempos[i];
     tempos.forEach(x => x.setAttribute('aria-pressed', x === t));
     legenda.textContent = t.dataset.legenda;
     filme.poster = `video/${t.dataset.clipe}.jpg`;
-    filme.src = `video/${t.dataset.clipe}.mp4`;
+    filme.src = guardados[t.dataset.clipe] || `video/${t.dataset.clipe}.mp4`;
     barra();
     if (iniciar) tocar();
   }
 
   tempos.forEach((t, i) => t.addEventListener('click', () => { pausadoPeloVisitante = false; abrir(i, true); }));
   filme.addEventListener('timeupdate', barra);
+  filme.addEventListener('playing', () => adiantar(atual + 1));
+  // Se o navegador não aceitar a cópia guardada, volta ao arquivo do site.
+  filme.addEventListener('error', () => {
+    const n = tempos[atual].dataset.clipe;
+    if (guardados[n] && filme.src.startsWith('blob:')) { guardados[n] = `video/${n}.mp4`; abrir(atual, true); }
+  });
   filme.addEventListener('play', () => { pausadoPeloVisitante = false; });
   filme.addEventListener('pause', () => { if (!saiuDaTela && !filme.ended) pausadoPeloVisitante = true; });
   // Ao fim de cada trecho, passa ao seguinte; depois do último, para.
