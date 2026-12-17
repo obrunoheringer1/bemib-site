@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="tdm-reservation" content="1">
 <link rel="icon" href="img/icone.svg">
-<link rel="stylesheet" href="style.css?v=R11">
+<link rel="stylesheet" href="style.css?v=R15">
 </head>
 <body>
 <!--
@@ -47,15 +47,27 @@ Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer A
 <section class="hero">
   <div class="hero-texto wrap">
     <p class="tag">[Add-on] <span class="t">Archicad 29 · Honeybee · EnergyPlus</span></p>
-    <h1>O BEM dentro do Archicad, com ida e volta.</h1>
-    <p class="lead">O BeMiB lê a zona, as superfícies, as aberturas e os materiais direto do modelo BIM, simula o cenário e devolve a alteração ao projeto. O carbono operacional entra na conversa enquanto o projeto ainda pode mudar.</p>
+    <h1 class="fluxo">
+      <span class="so-leitor">BIM e BEM, com ida e volta</span>
+      <svg viewBox="0 0 263.4 318" aria-hidden="true" focusable="false">
+        <path d="M38.1 100L0 100L0 0L42.4 0Q55.9 0 63.7 7.9Q71.9 15.6 71.9 26.9Q71.9 39.4 61 45.9L61 46Q67.6 48.7 71.6 54.8Q75.6 60.9 75.6 68.9Q75.6 83.1 66.9 91.7Q58.1 100 38.1 100zM19.3 56L19.3 82.1L42.6 82.1Q56.3 82.1 56.3 68.9Q56.3 62.7 52.6 59.4Q49 56 42.7 56zM19.3 17.9L19.3 40.3L40 40.3Q46 40.3 49.3 37.5Q52.6 34.7 52.6 29.3Q52.6 17.9 40 17.9zM107.7 100L88.4 100L88.4 0L107.7 0zM145 100L126.3 100L126.3 0L146.1 0L175.1 64.9L175.4 64.9L204.4 0L224.4 0L224.4 100L205.6 100L205.6 38.6L205.3 38.6L176.9 100L173.7 100L145.3 38.6L145 38.6z"/>
+        <path d="M112.7 198v-58h-8.5l10.5-20 10.5 20h-8.5v58z"/>
+        <path class="bem" d="M146.7 120v58h-8.5l10.5 20 10.5-20h-8.5v-58z"/>
+        <path class="bem" transform="translate(0 218)" d="M38.1 100L0 100L0 0L42.4 0Q55.9 0 63.7 7.9Q71.9 15.6 71.9 26.9Q71.9 39.4 61 45.9L61 46Q67.6 48.7 71.6 54.8Q75.6 60.9 75.6 68.9Q75.6 83.1 66.9 91.7Q58.1 100 38.1 100zM19.3 56L19.3 82.1L42.6 82.1Q56.3 82.1 56.3 68.9Q56.3 62.7 52.6 59.4Q49 56 42.7 56zM19.3 17.9L19.3 40.3L40 40.3Q46 40.3 49.3 37.5Q52.6 34.7 52.6 29.3Q52.6 17.9 40 17.9zM151 100L87.7 100L87.7 0L151 0L151 17.9L107 17.9L107 40.3L147 40.3L147 57.4L107 57.4L107 82.1L151 82.1zM184 100L165.3 100L165.3 0L185.1 0L214.1 64.9L214.4 64.9L243.4 0L263.4 0L263.4 100L244.6 100L244.6 38.6L244.3 38.6L215.9 100L212.7 100L184.3 38.6L184 38.6z"/>
+      </svg>
+    </h1>
+    <p class="frase">O BEM dentro do&nbsp;Archicad, <span>com ida e volta.</span></p>
+    <p class="lead">Plugin desenvolvido com programação assistida por inteligência artificial e metodologia documentada de engenharia agêntica. A IA propõe, o autor decide e confere, e cada passo fica registrado.</p>
     <div class="acoes">
       <a class="btn" href="#pitch">Ver a demonstração</a>
       <a class="btn btn--ghost" href="#dossie">Ler o dossiê</a>
     </div>
   </div>
   <div class="hero-video" aria-hidden="true">
-    <video id="previa" src="video/hero.mp4" poster="video/hero.jpg" width="1560" height="1300" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+    <video id="previa" poster="video/hero.jpg" width="1560" height="1300" autoplay muted loop playsinline preload="auto" disablepictureinpicture>
+      <source src="video/hero-celular.mp4" type="video/mp4" media="(max-width: 720px), (max-height: 520px)">
+      <source src="video/hero.mp4" type="video/mp4">
+    </video>
   </div>
   <p class="hero-legenda"><span class="tag">[Viewport do BeMiB]</span> <span id="previa-legenda">Geometria lida do Archicad</span> <button class="pausa" id="previa-pausa" type="button" aria-label="Pausar a prévia">[Pausar]</button></p>
 </section>
@@ -390,9 +402,9 @@ Conteúdo protegido por direitos autorais. © 2026 Bruno Heringer – Haringer A
 <footer class="copyright">
   <p>© 2026 Bruno Heringer – Haringer Arquitetura. Todos os direitos reservados.</p>
   <p>Conteúdo protegido por direitos autorais. É proibido reproduzir, adaptar ou usar este material, inclusive para mineração de texto e dados ou treinamento de inteligência artificial, sem autorização expressa do autor.</p>
-  <p class="folio">FAU-UFRJ · 2026.2 · R14</p>
+  <p class="folio">FAU-UFRJ · 2026.2 · R15</p>
 </footer>
 <script src="mapas.js?v=R09"></script>
-<script src="script.js?v=R12"></script>
+<script src="script.js?v=R15"></script>
 </body>
 </html>
